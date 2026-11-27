@@ -1,0 +1,2684 @@
+<title>Aqua Plus su arıtma</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap">
+
+<style>
+/* Layout: one light field of ice-white and sky-blue; frosted white glass panels float on
+   soft blue glows. Single light theme on purpose — no dark variant. Mono for measured values. */
+:root{
+  color-scheme:light;
+
+  --bg:#f3f9ff;
+  --ink:#06233f;
+  --ink-2:#3d5a7a;
+  --muted:#7490ad;
+
+  --glass:rgba(255,255,255,.72);
+  --glass-2:rgba(255,255,255,.88);
+  --glass-line:rgba(255,255,255,.95);
+  --line:rgba(10,70,150,.14);
+  --line-soft:rgba(10,70,150,.08);
+
+  --accent:#0a74d6;
+  --accent-2:#00b4e8;
+  --accent-deep:#064a8c;
+  --accent-soft:#e3f1ff;
+
+  --sky-1:#ffffff;
+  --sky-2:#eaf4ff;
+  --sky-3:#d6ebff;
+
+  --warn:#d98216;
+  --ok:#0e8a5f;
+
+  --shadow:0 16px 40px rgba(10,70,150,.11);
+  --shadow-lg:0 30px 70px rgba(10,70,150,.16);
+
+  --font-text:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --font-mono:"Roboto Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --wrap:1120px;
+  --r:20px;
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--bg);scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);background:transparent;
+  font-family:var(--font-text);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+/* fon yorug'liklari alohida qatlamda — scroll'da qayta chizilmaydi */
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(46% 34% at 6% 1%,rgba(0,150,235,.16),transparent 62%),
+    radial-gradient(40% 30% at 97% 22%,rgba(0,200,240,.14),transparent 64%),
+    radial-gradient(52% 32% at 18% 62%,rgba(0,170,240,.12),transparent 66%),
+    radial-gradient(44% 30% at 92% 92%,rgba(0,140,230,.14),transparent 64%);
+}
+body::before{
+  content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);
+  z-index:40;background:var(--bg);
+}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;text-wrap:balance;letter-spacing:-.025em;font-weight:600}
+h2{font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.12}
+h3{font-size:1.0625rem;line-height:1.35}
+p{margin:0}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.grad{
+  background:linear-gradient(100deg,var(--accent) 5%,var(--accent-2) 95%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+
+.wrap{
+  width:100%;max-width:var(--wrap);margin-inline:auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.sec{padding-block:clamp(46px,6vw,82px)}
+.sec-head{display:flex;flex-direction:column;gap:11px;margin-bottom:clamp(22px,3vw,36px);max-width:70ch}
+.eyebrow{
+  font-family:var(--font-mono);font-size:.75rem;font-weight:500;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+}
+.lede{color:var(--ink-2);font-size:clamp(1rem,1.5vw,1.125rem);max-width:62ch}
+
+/* ---------- glass + sky primitives ---------- */
+/* panellar: blur o'rniga tiniq oq — ko'rinishi bir xil, scroll ancha yengil */
+.glass{
+  background:rgba(255,255,255,.86);border:1px solid var(--glass-line);
+  border-radius:var(--r);box-shadow:var(--shadow);
+}
+.sky{
+  position:relative;isolation:isolate;overflow:hidden;
+  border-radius:clamp(20px,2.4vw,30px);
+  border:1px solid rgba(255,255,255,.9);
+  background:
+    radial-gradient(58% 48% at 8% -4%,rgba(110,200,255,.55),rgba(110,200,255,0) 62%),
+    radial-gradient(48% 44% at 97% 14%,rgba(150,225,255,.52),rgba(150,225,255,0) 64%),
+    radial-gradient(74% 62% at 52% 118%,rgba(70,170,255,.40),rgba(70,170,255,0) 68%),
+    linear-gradient(162deg,var(--sky-1) 0%,var(--sky-2) 44%,var(--sky-3) 100%);
+  box-shadow:var(--shadow-lg),inset 0 1px 0 rgba(255,255,255,1);
+}
+.sky::before{
+  content:"";position:absolute;left:-10%;bottom:-38%;width:70%;height:70%;z-index:0;pointer-events:none;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(255,255,255,.85),rgba(255,255,255,0) 70%);
+  filter:blur(8px);
+}
+.pane{position:relative;z-index:2}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-size:1rem;font-weight:600;text-decoration:none;cursor:pointer;
+  padding:13px 24px;border-radius:999px;border:1px solid transparent;
+  transition:transform .15s ease,box-shadow .2s ease,border-color .15s ease;
+}
+.btn:active{transform:scale(.985)}
+button.btn{appearance:none;-webkit-appearance:none;font-family:inherit;line-height:inherit}
+.btn svg{width:17px;height:17px;flex:none}
+.btn-primary{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;
+  box-shadow:0 12px 28px rgba(10,116,214,.34);
+}
+.btn-primary:hover{box-shadow:0 16px 34px rgba(10,116,214,.44)}
+.btn-ghost{
+  background:rgba(255,255,255,.80);color:var(--accent-deep);border-color:rgba(255,255,255,.95);
+  box-shadow:0 10px 24px rgba(10,70,150,.12);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.btn-ghost:hover{border-color:var(--accent)}
+/* WhatsApp — yashil shisha uslub */
+.btn-wa{
+  background:linear-gradient(180deg,rgba(44,218,112,.40),rgba(14,152,70,.46));
+  color:#05491f;border-color:rgba(37,211,102,.66);
+  box-shadow:0 10px 26px rgba(18,140,70,.20),inset 0 1px 0 rgba(255,255,255,.55);
+  backdrop-filter:blur(14px) saturate(165%);-webkit-backdrop-filter:blur(14px) saturate(165%);
+}
+.btn-wa:hover{border-color:rgba(20,180,85,.95);box-shadow:0 14px 32px rgba(18,140,70,.30),inset 0 1px 0 rgba(255,255,255,.6)}
+/* bosish ishorasi */
+.tap{
+  position:relative;width:17px;height:17px;flex:none;
+  display:inline-grid;place-items:center;margin-left:2px;
+}
+.tap svg{width:15px;height:15px;display:block}
+.tap::before{
+  content:"";position:absolute;inset:-5px;border-radius:50%;
+  border:2px solid currentColor;opacity:0;animation:tapring 1.9s ease-out infinite;
+}
+@keyframes tapring{
+  0%{transform:scale(.45);opacity:.6}
+  70%{transform:scale(1.35);opacity:0}
+  100%{transform:scale(1.35);opacity:0}
+}
+
+/* ---------- nav ---------- */
+.nav{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:50;
+  background:rgba(243,249,255,.78);
+  backdrop-filter:saturate(170%) blur(10px);-webkit-backdrop-filter:saturate(170%) blur(10px);
+  border-bottom:1px solid var(--line-soft);
+}
+.nav .wrap{display:flex;align-items:center;gap:20px;padding-block:11px}
+.brand{
+  position:relative;display:inline-flex;align-items:center;gap:10px;
+  text-decoration:none;font-weight:600;font-size:1.125rem;letter-spacing:-.024em;
+}
+.brand .mark{
+  position:relative;width:34px;height:34px;border-radius:12px;flex:none;
+  display:grid;place-items:center;overflow:hidden;
+  background:linear-gradient(150deg,rgba(255,255,255,.72),rgba(255,255,255,.18));
+  border:1px solid rgba(255,255,255,.9);
+  backdrop-filter:blur(10px) saturate(170%);-webkit-backdrop-filter:blur(10px) saturate(170%);
+  box-shadow:0 8px 22px rgba(10,140,220,.26),0 0 18px rgba(0,180,255,.24),inset 0 1px 0 rgba(255,255,255,1);
+  transition:box-shadow .2s ease,transform .2s ease;
+}
+.brand:hover .mark{transform:translateY(-1px);box-shadow:0 10px 26px rgba(10,140,220,.32),0 0 28px rgba(0,190,255,.46),inset 0 1px 0 rgba(255,255,255,1)}
+.brand .mark::before{
+  content:"";position:absolute;inset:-35%;pointer-events:none;
+  background:radial-gradient(50% 50% at 50% 64%,rgba(0,195,255,.55),rgba(0,195,255,0) 70%);
+  filter:blur(5px);
+}
+.brand .mark svg{position:relative;z-index:1;width:18px;height:18px;display:block;filter:drop-shadow(0 1px 3px rgba(0,70,150,.35))}
+.brand .word{display:inline-flex;align-items:baseline;gap:.2em;line-height:1}
+.brand .word b{font-weight:700;color:var(--ink)}
+.brand .word i{font-style:normal;font-weight:600}
+.navlinks{display:flex;gap:24px;margin-left:10px;font-size:.9375rem;color:var(--ink-2)}
+.navlinks a{text-decoration:none}
+.navlinks a:hover{color:var(--accent)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.seg{display:flex;gap:2px;padding:2px;background:var(--glass);border:1px solid var(--glass-line);border-radius:999px;box-shadow:0 4px 12px rgba(10,70,150,.08)}
+.seg button{
+  appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;
+  font-size:.8125rem;font-weight:600;letter-spacing:.03em;padding:5px 11px;border-radius:999px;cursor:pointer;
+}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--accent-deep);box-shadow:0 2px 8px rgba(10,70,150,.16)}
+.nav-cta{
+  display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;
+  font-size:.875rem;font-weight:600;padding:9px 17px;border-radius:999px;
+  box-shadow:0 10px 24px rgba(10,116,214,.32);
+}
+@media (max-width:980px){.navlinks{display:none}}
+/* "Narxni bilish" tugmasi telefonda ham ko'rinib turadi */
+@media (max-width:620px){
+  .brand .word{display:none}
+  .nav-right{gap:8px}
+  .seg button{padding:5px 9px;font-size:.75rem}
+  .nav-cta{padding:9px 14px;font-size:.8125rem}
+}
+@media (max-width:390px){
+  .seg button{padding:5px 7px;font-size:.6875rem}
+  .nav-cta{padding:8px 12px;font-size:.75rem}
+}
+
+/* ---------- hero ---------- */
+.hero .wrap{padding-block:clamp(14px,2.4vw,32px)}
+.hero-stage{
+  position:relative;isolation:isolate;overflow:hidden;color:#fff;
+  border-radius:clamp(20px,2.4vw,30px);
+  min-height:clamp(440px,45vw,580px);
+  padding:clamp(26px,3.8vw,52px) clamp(20px,3.4vw,46px) clamp(18px,2.4vw,28px);
+  display:flex;flex-direction:column;justify-content:space-between;
+  box-shadow:0 34px 86px rgba(3,24,62,.30);
+  background:#0b57a6;
+}
+.hero-pic{position:absolute;inset:0;z-index:0;display:block}
+.hero-bg{width:100%;height:100%;object-fit:cover;object-position:100% 50%}
+/* yengil ko'k shisha parda: rasm to'liq ko'rinadi, oq yozuv o'qiladi */
+.hero-stage::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(100deg,rgba(5,44,100,.70) 0%,rgba(6,52,116,.50) 30%,rgba(8,68,138,.16) 54%,rgba(8,68,138,0) 74%),
+    linear-gradient(to top,rgba(4,34,78,.34),rgba(4,34,78,0) 40%);
+}
+.hero-stage .pill{
+  background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.42);
+  color:#eaf6ff;box-shadow:0 6px 18px rgba(4,30,70,.18);
+  backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);
+}
+.hero-stage .bigline{color:#fff;text-shadow:0 2px 20px rgba(4,30,70,.45)}
+.hero-stage .grad{background:linear-gradient(100deg,#b7edff 5%,#62cbff 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-stage .hero-sub{color:rgba(255,255,255,.93);text-shadow:0 1px 14px rgba(4,30,70,.42)}
+.hero-stage .trust li{color:rgba(255,255,255,.93);text-shadow:0 1px 12px rgba(4,30,70,.42)}
+.hero-stage .btn-ghost{
+  background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.46);
+  box-shadow:0 8px 22px rgba(4,30,70,.18);
+  backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);
+}
+.hero-stage .btn-ghost:hover{border-color:#fff}
+.hero-stage .btn-wa{
+  color:#fff;border-color:rgba(152,255,200,.62);
+  background:linear-gradient(180deg,rgba(48,224,118,.74),rgba(10,148,66,.82));
+  box-shadow:0 10px 28px rgba(6,90,45,.34),inset 0 1px 0 rgba(255,255,255,.40);
+  backdrop-filter:blur(14px) saturate(165%);-webkit-backdrop-filter:blur(14px) saturate(165%);
+}
+.hero-stage .btn-wa:hover{border-color:#bdffdb;box-shadow:0 14px 34px rgba(6,90,45,.38),inset 0 1px 0 rgba(255,255,255,.4)}
+.hero-grid{position:relative;z-index:2;display:flex;align-items:center;flex:1}
+.hero-copy{
+  position:relative;z-index:2;min-width:0;max-width:min(580px,57%);
+  display:flex;flex-direction:column;gap:clamp(13px,1.6vw,19px);
+}
+.pill{
+  align-self:flex-start;display:inline-flex;align-items:center;gap:9px;
+  padding:7px 15px 7px 11px;border-radius:999px;
+  background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 8px 20px rgba(10,70,150,.10);
+  font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent-deep);
+}
+.pill .dot{
+  width:8px;height:8px;border-radius:50%;flex:none;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  box-shadow:0 0 0 4px rgba(10,116,214,.14);
+}
+.bigline{
+  margin:0;display:flex;flex-direction:column;color:var(--ink);
+  font-size:clamp(2rem,4.5vw,3.5rem);line-height:1.05;letter-spacing:-.04em;font-weight:700;
+}
+.hero-sub{color:var(--ink-2);font-size:clamp(1rem,1.5vw,1.125rem);max-width:46ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:2px}
+.trust{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px}
+.trust li{display:flex;align-items:center;gap:8px;font-size:.875rem;color:var(--ink-2)}
+.trust i{
+  width:19px;height:19px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  box-shadow:0 4px 10px rgba(10,116,214,.3);
+}
+.trust i svg{width:11px;height:11px;color:#fff}
+
+
+/* oq-ko'k shisha panel: faqat raqamlar ostida, rasmni to'smaydi */
+.hero-stats{
+  position:relative;z-index:2;margin-top:clamp(22px,3.2vw,40px);
+  padding:clamp(14px,1.9vw,20px) clamp(16px,2.1vw,26px);
+  border-radius:clamp(14px,1.7vw,20px);
+  background:rgba(255,255,255,.13);
+  border:1px solid rgba(255,255,255,.28);
+  backdrop-filter:blur(18px) saturate(155%);-webkit-backdrop-filter:blur(18px) saturate(155%);
+  box-shadow:0 12px 34px rgba(4,30,70,.20),inset 0 1px 0 rgba(255,255,255,.26);
+  display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.8vw,18px);
+}
+.hstat{display:flex;flex-direction:column;gap:3px;min-width:0}
+.hstat .n{font-family:var(--font-mono);font-size:clamp(1.1rem,1.8vw,1.45rem);font-weight:500;letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums}
+.hstat .t{font-size:.8125rem;color:rgba(255,255,255,.8);line-height:1.4}
+/* telefon: rasm baribir butun fonni to'ldiradi, matn shisha panel ichida */
+@media (max-width:900px){
+  .hero-stage{
+    min-height:0;
+    justify-content:flex-end;
+    padding:clamp(300px,82vw,400px) clamp(18px,4.6vw,26px) clamp(18px,4.6vw,26px);
+  }
+  .hero-bg{object-position:50% 0%}
+  .hero-stage::after{
+    background:linear-gradient(to bottom,
+      rgba(4,30,70,0) 0%,rgba(4,30,70,0) 30%,
+      rgba(6,48,108,.30) 52%,rgba(6,44,100,.66) 100%);
+  }
+  .hero-grid{display:block;flex:0 0 auto}
+  .hero-copy{max-width:100%;gap:13px}
+  .hero-stats{grid-template-columns:repeat(2,1fr);gap:16px;margin-top:22px}
+}
+@media (max-width:520px){
+  .hero-actions .btn{flex:1 1 100%}
+}
+
+/* ---------- cards ---------- */
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:960px){.g4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:820px){.g2{grid-template-columns:1fr}}
+@media (max-width:620px){.g4{grid-template-columns:1fr}}
+
+/* ---------- o'rnatish chizmalari ---------- */
+.shotcard{margin:0;padding:0;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.shotcard .pic{
+  position:relative;aspect-ratio:128/117;overflow:hidden;
+  border-bottom:1px solid var(--line-soft);background:#eaf4fd;
+}
+.shotcard .pic img{display:block;width:100%;height:100%;object-fit:cover}
+.shotcard .pic::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  box-shadow:inset 0 -26px 34px -24px rgba(10,70,150,.22);
+}
+.shotcard figcaption{padding:18px 20px 21px;display:flex;flex-direction:column;gap:6px}
+.shotcard .step{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.14em;color:var(--accent)}
+.shotcard b{font-size:1.0625rem;font-weight:600;letter-spacing:-.02em}
+.shotcard p{font-size:.9375rem;color:var(--ink-2)}
+.pic-note{margin-top:16px;font-size:.8125rem;color:var(--muted);text-align:center}
+.card{padding:22px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card .ic{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;margin-bottom:6px;
+  background:linear-gradient(150deg,var(--accent),var(--accent-2));color:#fff;
+  box-shadow:0 10px 22px rgba(10,116,214,.30);
+}
+.card .ic svg{width:19px;height:19px}
+.card p{color:var(--ink-2);font-size:.9375rem}
+.card .spec{font-family:var(--font-mono);font-size:.9375rem;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+/* qiyinchilik belgisi — kichik, bir qarashda tushunarli */
+.pico{
+  width:54px;height:54px;border-radius:16px;flex:none;margin-bottom:6px;
+  display:grid;place-items:center;overflow:hidden;
+  background:linear-gradient(155deg,#eef7ff,#cfe6fb);
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 8px 18px rgba(10,70,150,.14),inset 0 1px 0 rgba(255,255,255,1);
+}
+.pico svg{width:40px;height:40px;display:block}
+
+/* ---------- tds panel ---------- */
+.tds{margin-top:14px;padding:24px clamp(18px,2.4vw,28px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(18px,3vw,38px);align-items:center}
+@media (max-width:820px){.tds{grid-template-columns:1fr}}
+.tds h3{margin-bottom:6px}
+.tds .note{font-size:.875rem;color:var(--muted);max-width:46ch}
+.chart{display:flex;flex-direction:column;gap:14px;min-width:0}
+.row{display:flex;flex-direction:column;gap:6px}
+.row .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:.9375rem}
+.row .top .v{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-weight:500}
+.track{height:12px;border-radius:999px;background:rgba(10,70,150,.08);border:1px solid var(--line-soft);overflow:hidden}
+.fill{height:100%;border-radius:999px}
+.fill.bad{background:linear-gradient(90deg,#efc268,#e08a3c)}
+.fill.good{background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.axis{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:.6875rem;color:var(--muted)}
+
+/* ---------- savings ---------- */
+.save-stage{padding:clamp(26px,4vw,52px) clamp(20px,3.4vw,46px)}
+.save-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(22px,3.6vw,48px);align-items:center}
+@media (max-width:900px){.save-grid{grid-template-columns:1fr}}
+.slider-box{padding:22px;display:flex;flex-direction:column;gap:10px}
+.slider-box .lbl{font-size:.875rem;color:var(--ink-2)}
+.slider-box .big{font-family:var(--font-mono);font-size:2.2rem;font-weight:500;letter-spacing:-.03em;color:var(--accent-deep);font-variant-numeric:tabular-nums}
+.slider-box .big span{font-size:.9375rem;color:var(--muted);margin-left:7px;letter-spacing:0}
+.slider-box .unitprice{font-family:var(--font-mono);font-size:.8125rem;color:var(--muted)}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:7px;border-radius:999px;outline:none;margin:6px 0;
+  background:linear-gradient(90deg,var(--accent) var(--pct,40%),rgba(10,70,150,.14) var(--pct,40%));
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;
+  border:2px solid var(--accent);box-shadow:0 4px 12px rgba(10,70,150,.28);cursor:pointer;
+}
+input[type=range]::-moz-range-thumb{
+  width:24px;height:24px;border-radius:50%;background:#fff;
+  border:2px solid var(--accent);box-shadow:0 4px 12px rgba(10,70,150,.28);cursor:pointer;
+}
+input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.compare{display:flex;flex-direction:column;gap:13px}
+.cmp{padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.cmp .k{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cmp .amt{font-family:var(--font-mono);font-size:1.6rem;font-weight:500;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.cmp .bar{height:8px;border-radius:999px;background:rgba(10,70,150,.08);overflow:hidden}
+.cmp .bar i{display:block;height:100%;border-radius:999px}
+.cmp.shop .bar i{background:linear-gradient(90deg,#f0c777,#e08a3c)}
+.cmp.filt .bar i{background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.save-out{
+  padding:16px 18px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+  background:linear-gradient(135deg,rgba(10,116,214,.12),rgba(0,180,232,.10));
+  border:1px solid rgba(10,116,214,.3);border-radius:18px;
+}
+.save-out .k{font-size:.875rem;color:var(--accent-deep);font-weight:600}
+.save-out .amt{font-family:var(--font-mono);font-size:1.8rem;font-weight:500;letter-spacing:-.03em;color:var(--accent-deep);font-variant-numeric:tabular-nums}
+.save-note{position:relative;z-index:2;margin-top:16px;font-size:.8125rem;color:var(--muted);max-width:64ch}
+
+/* ---------- how ---------- */
+.steps-list{display:flex;flex-direction:column;overflow:hidden}
+.step-row{display:grid;grid-template-columns:52px minmax(0,1fr) 160px;gap:18px;align-items:center;padding:18px clamp(16px,2.2vw,26px);border-top:1px solid var(--line-soft)}
+.step-row:first-child{border-top:0}
+.step-row .num{
+  width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--font-mono);font-size:.875rem;font-weight:500;color:#fff;
+  background:linear-gradient(150deg,var(--accent),var(--accent-2));
+  box-shadow:0 8px 18px rgba(10,116,214,.3);
+}
+.step-row b{display:block;font-weight:600;margin-bottom:2px}
+.step-row p{font-size:.9375rem;color:var(--ink-2)}
+.step-row .sp{font-family:var(--font-mono);font-size:.78125rem;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:760px){
+  .step-row{grid-template-columns:40px minmax(0,1fr);gap:14px}
+  .step-row .sp{grid-column:2;text-align:left}
+}
+
+/* ---------- prices ---------- */
+.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;align-items:stretch;max-width:860px}
+@media (max-width:820px){.plans{grid-template-columns:1fr;max-width:520px;margin-inline:auto}}
+.plan{padding:26px 22px;display:flex;flex-direction:column;gap:15px;position:relative;min-width:0;border-radius:22px}
+.plan.hot{
+  background:linear-gradient(168deg,#ffffff 0%,#eaf5ff 58%,#dcefff 100%);
+  border:1.5px solid var(--accent);
+  box-shadow:0 26px 58px rgba(10,116,214,.24),inset 0 1px 0 #fff;
+}
+.plan.hot::before{
+  content:"";position:absolute;left:22px;right:22px;top:0;height:3px;border-radius:0 0 3px 3px;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+}
+.plan .tag{
+  position:absolute;top:-12px;left:22px;z-index:3;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;
+  font-size:.6875rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+  padding:5px 12px;border-radius:999px;box-shadow:0 8px 20px rgba(10,116,214,.4);
+}
+/* paket rasmi */
+.planpic{
+  position:relative;align-self:stretch;
+  width:100%;margin:2px 0;
+  display:grid;place-items:center;
+}
+.planpic::before{
+  content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);
+  width:74%;height:76%;z-index:0;border-radius:50%;
+  background:radial-gradient(50% 50% at 50% 54%,rgba(92,188,255,.40),rgba(92,188,255,0) 72%);
+}
+.planpic::after{
+  content:"";position:absolute;left:50%;bottom:4px;transform:translateX(-50%);
+  width:46%;height:14px;z-index:0;border-radius:50%;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(8,62,135,.30),rgba(8,62,135,0) 72%);
+}
+.planpic img{
+  position:relative;z-index:1;display:block;
+  width:auto;height:auto;max-height:186px;max-width:68%;
+  filter:drop-shadow(0 12px 18px rgba(10,70,150,.20));
+}
+@media (max-width:820px){.planpic img{max-height:168px;max-width:58%}}
+@media (max-width:420px){.planpic img{max-height:150px;max-width:64%}}
+.plan .pname{display:flex;flex-direction:column;gap:3px}
+.plan .pname strong{font-size:1.1875rem;font-weight:600;letter-spacing:-.02em}
+.plan .pname span{font-size:.875rem;color:var(--muted)}
+.price{display:flex;align-items:baseline;gap:6px;padding-block:2px}
+.price .amt{font-family:var(--font-mono);font-size:2rem;font-weight:500;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.plan.hot .price .amt{color:var(--accent-deep)}
+.price .cur{font-size:.9375rem;color:var(--muted)}
+.feats{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:.9375rem;color:var(--ink-2)}
+.feats li{display:flex;gap:9px;align-items:flex-start}
+.feats svg{width:16px;height:16px;flex:none;margin-top:4px;color:var(--accent)}
+.plan .btn{width:100%;margin-top:auto}
+.plan-foot{margin-top:20px;font-size:.875rem;color:var(--muted);text-align:center}
+
+/* ---------- faq ---------- */
+.faq{max-width:900px;overflow:hidden}
+details{border-top:1px solid var(--line-soft)}
+details:first-child{border-top:0}
+summary{
+  list-style:none;cursor:pointer;position:relative;
+  padding:18px clamp(44px,5vw,54px) 18px clamp(16px,2.2vw,26px);
+  font-weight:600;font-size:1.0125rem;letter-spacing:-.01em;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{
+  content:"";position:absolute;right:clamp(18px,2.4vw,26px);top:50%;width:9px;height:9px;
+  border-right:1.8px solid var(--accent);border-bottom:1.8px solid var(--accent);
+  transform:translateY(-70%) rotate(45deg);transition:transform .2s ease;
+}
+details[open] summary::after{transform:translateY(-30%) rotate(225deg)}
+details .ans{padding:0 clamp(44px,5vw,54px) 18px clamp(16px,2.2vw,26px);color:var(--ink-2);font-size:.9375rem}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+
+/* ---------- contact ---------- */
+.contact-stage{padding:clamp(26px,4vw,52px) clamp(20px,3.4vw,46px)}
+.contact-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,3.6vw,46px);align-items:start}
+@media (max-width:900px){.contact-grid{grid-template-columns:1fr}}
+form{padding:24px;display:flex;flex-direction:column;gap:13px}
+.field{display:flex;flex-direction:column;gap:6px}
+label{font-size:.8125rem;font-weight:600;color:var(--ink-2)}
+input[type=text],input[type=tel],input[type=password],select,textarea{
+  font:inherit;font-size:1rem;width:100%;padding:12px 14px;border-radius:12px;
+  color:var(--ink);background:#fff;border:1px solid var(--line);
+}
+input[type=password]:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+textarea{resize:vertical;min-height:72px}
+input[type=text]:focus,input[type=tel]:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.form-actions{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+.form-actions .btn{width:100%}
+.hint{font-size:.8125rem;color:var(--muted);min-height:1.2em}
+.hint.err{color:#c2561c}
+.hint.ok{color:var(--ok)}
+.info{display:flex;flex-direction:column;gap:18px;position:relative;z-index:2}
+.info-item{display:flex;flex-direction:column;gap:5px;padding-bottom:16px;border-bottom:1px solid rgba(10,70,150,.14)}
+.info-item:last-child{border-bottom:0;padding-bottom:0}
+.info-item .k{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.info-item .v{font-size:1.125rem;font-weight:600;letter-spacing:-.02em;color:var(--ink);word-break:break-word}
+.copybar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.copybtn{
+  appearance:none;font:inherit;font-size:.8125rem;font-weight:600;cursor:pointer;
+  padding:6px 13px;border-radius:999px;color:var(--accent-deep);
+  background:rgba(255,255,255,.85);border:1px solid var(--line);
+}
+.copybtn:hover{border-color:var(--accent)}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip-link{
+  display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--accent-deep);
+  padding:9px 16px;border-radius:999px;font-size:.9375rem;font-weight:600;
+  background:rgba(255,255,255,.85);border:1px solid var(--line);
+  box-shadow:0 8px 20px rgba(10,70,150,.10);
+}
+.chip-link:hover{border-color:var(--accent)}
+.chip-link svg{width:16px;height:16px}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line-soft);margin-top:clamp(40px,5vw,70px)}
+footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+footer .ft{font-size:.875rem;color:var(--muted);max-width:48ch}
+.ft-links{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ft-links .btn{padding:12px 20px;font-size:.9375rem;cursor:pointer}
+@media (max-width:620px){
+  footer .wrap{flex-direction:column;align-items:flex-start}
+  .ft-links{width:100%}
+  .ft-links .btn{flex:1 1 100%}
+}
+
+/* ---------- paket: Telegram yoki WhatsApp tanlash ---------- */
+.pickback{
+  position:fixed;inset:0;z-index:98;display:grid;place-items:center;
+  padding:max(16px,env(safe-area-inset-left,0px));
+  background:rgba(6,35,63,.42);
+  backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+}
+.pick{
+  width:min(370px,100%);padding:24px 22px 18px;border-radius:22px;
+  background:#fff;border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 30px 70px rgba(6,35,63,.30);
+  display:flex;flex-direction:column;gap:10px;text-align:center;
+}
+.pick h4{margin:0;font-size:1.1875rem;font-weight:600;letter-spacing:-.025em}
+.pick .psub{font-size:.9375rem;color:var(--ink-2);margin-bottom:4px}
+.pick .btn{width:100%}
+.pickhint{font-size:.8125rem;color:var(--ok);min-height:1.1em}
+.pickclose{
+  appearance:none;border:0;background:transparent;cursor:pointer;font:inherit;
+  font-size:.875rem;color:var(--muted);padding:2px 0 0;
+  text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line);
+}
+.pickclose:hover{color:var(--accent)}
+
+/* ---------- admin ---------- */
+.admin-open{
+  appearance:none;border:0;background:transparent;cursor:pointer;font:inherit;
+  font-size:.8125rem;color:var(--muted);padding:0;text-decoration:underline;
+  text-underline-offset:3px;text-decoration-color:var(--line);
+}
+.admin-open:hover{color:var(--accent)}
+.admin-back{
+  position:fixed;inset:0;z-index:100;display:grid;place-items:center;
+  padding:max(16px,env(safe-area-inset-left,0px));
+  background:rgba(6,35,63,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+.admin{
+  width:min(820px,100%);max-height:min(88vh,860px);display:flex;flex-direction:column;
+  background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.95);
+  border-radius:22px;box-shadow:0 40px 90px rgba(6,40,90,.34);
+  backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);
+  overflow:hidden;
+}
+.admin-head{
+  display:flex;align-items:center;gap:12px;padding:16px 18px;
+  border-bottom:1px solid var(--line-soft);
+}
+.admin-head h3{flex:1;min-width:0}
+.admin-head .sub{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.admin-x{
+  appearance:none;border:1px solid var(--line);background:#fff;cursor:pointer;
+  width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--ink-2);font-size:1.1rem;line-height:1;
+}
+.admin-x:hover{border-color:var(--accent);color:var(--accent)}
+.admin-gate{padding:28px 20px 30px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+.admin-gate p{color:var(--ink-2);font-size:.9375rem;max-width:40ch}
+.admin-gate input{
+  max-width:200px;text-align:center;font-family:var(--font-mono);font-size:1.4rem;
+  letter-spacing:.4em;padding:12px 10px 12px 18px;
+}
+.admin-tabs{display:flex;gap:6px;padding:12px 18px 0;flex-wrap:wrap}
+.admin-tabs button{
+  appearance:none;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;
+  font-size:.8125rem;font-weight:600;padding:7px 14px;border-radius:999px;color:var(--ink-2);
+}
+.admin-tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.admin-search{padding:12px 18px 0}
+.admin-search input{font-size:.9375rem}
+.admin-body{flex:1;overflow-y:auto;padding:14px 18px 18px;display:flex;flex-direction:column;gap:16px}
+.agroup{display:flex;flex-direction:column;gap:10px}
+.agroup h4{
+  margin:0;font-size:.75rem;font-family:var(--font-mono);letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent);
+  padding-bottom:6px;border-bottom:1px solid var(--line-soft);
+}
+.afield{display:flex;flex-direction:column;gap:5px}
+.afield label{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.afield .path{font-family:var(--font-mono);font-size:.6875rem;color:var(--muted);font-weight:400}
+.afield input,.afield textarea{font-size:.9375rem;padding:9px 12px}
+.afield textarea{min-height:64px}
+.admin-foot{
+  display:flex;gap:9px;flex-wrap:wrap;align-items:center;
+  padding:14px 18px;border-top:1px solid var(--line-soft);background:rgba(255,255,255,.7);
+}
+.admin-foot .btn{padding:10px 18px;font-size:.9375rem}
+.admin-msg{flex:1 1 100%;font-size:.8125rem;color:var(--muted);min-height:1.1em}
+.admin-msg.ok{color:var(--ok)}
+.admin-msg.err{color:#c2561c}
+
+/* ---------- inline edit mode ---------- */
+/* tahrir rejimida rasm almashtirish tugmasi */
+.picedit{display:none}
+body.editing .picedit{
+  display:inline-flex;align-items:center;justify-content:center;
+  position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:4;
+  appearance:none;-webkit-appearance:none;cursor:pointer;font:inherit;
+  font-size:.8125rem;font-weight:600;white-space:nowrap;
+  padding:10px 18px;border-radius:999px;
+  background:rgba(8,56,122,.88);color:#fff;border:1px solid rgba(255,255,255,.85);
+  box-shadow:0 12px 26px rgba(6,40,90,.38);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+body.editing .picedit:hover{background:rgba(8,56,122,.99)}
+body.editing .picedit:active{transform:translateX(-50%) scale(.97)}
+body.editing{padding-bottom:116px}
+body.editing [contenteditable="true"]{
+  outline:1px dashed rgba(10,116,214,.45);outline-offset:3px;border-radius:5px;cursor:text;
+  caret-color:var(--accent);
+}
+body.editing [contenteditable="true"]:hover{background:rgba(10,116,214,.08)}
+body.editing [contenteditable="true"]:focus{outline:2px solid var(--accent);background:rgba(10,116,214,.07)}
+.edbar{
+  position:fixed;z-index:95;left:50%;transform:translateX(-50%);
+  bottom:calc(14px + env(safe-area-inset-bottom,0px));
+  max-width:min(980px,calc(100% - 20px));
+  display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;
+  padding:10px 13px;border-radius:26px;
+  background:rgba(255,255,255,.93);border:1px solid rgba(255,255,255,.98);
+  box-shadow:0 22px 54px rgba(6,40,90,.30);
+  backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+}
+.edbar button{
+  appearance:none;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;
+  font-size:.8125rem;font-weight:600;padding:8px 14px;border-radius:999px;color:var(--ink-2);white-space:nowrap;
+}
+.edbar button:hover{border-color:var(--accent);color:var(--accent)}
+.edbar button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.edbar button.pri{background:linear-gradient(135deg,var(--accent),var(--accent-2));border-color:transparent;color:#fff}
+.edbar .edsep{width:1px;height:22px;background:var(--line);flex:none}
+.edbar .edmsg{flex:1 1 100%;text-align:center;font-size:.75rem;color:var(--muted)}
+.edbar .edmsg.ok{color:var(--ok)}
+.edbar .edmsg.err{color:#c2561c}
+.edpop{
+  position:fixed;z-index:96;left:50%;transform:translateX(-50%);
+  bottom:calc(84px + env(safe-area-inset-bottom,0px));
+  width:min(430px,calc(100% - 20px));max-height:58vh;overflow-y:auto;
+  padding:16px;border-radius:20px;display:flex;flex-direction:column;gap:11px;
+  background:rgba(255,255,255,.97);border:1px solid rgba(255,255,255,.98);
+  box-shadow:0 26px 62px rgba(6,40,90,.30);
+}
+.edpop h4{
+  margin:0;font-size:.75rem;font-family:var(--font-mono);letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent);
+}
+.addrow{list-style:none;margin-top:2px}
+.addrow-faq{padding:12px clamp(16px,2.2vw,26px)}
+.edadd{
+  appearance:none;border:1px dashed var(--accent);background:rgba(10,116,214,.08);color:var(--accent);
+  cursor:pointer;font:inherit;font-size:.8125rem;font-weight:600;padding:5px 13px;border-radius:999px;
+}
+.edadd:hover{background:rgba(10,116,214,.16)}
+
+/* backdrop-filter qo'llab-quvvatlanmagan brauzerlarda shisha panellar quyuqroq bo'ladi */
+@supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))){
+  .glass{background:rgba(255,255,255,.93)}
+  .hero-stage .pill{background:rgba(8,46,96,.58)}
+  .hero-stage .btn-ghost{background:rgba(8,46,96,.58)}
+  .hero-stats{background:rgba(8,46,96,.52)}
+  .btn-wa{background:#1fbf5c;color:#fff;border-color:#179a49}
+  .hero-stage .btn-wa{background:#13a94e;color:#fff}
+  .nav{background:rgba(243,249,255,.97)}
+  .seg{background:rgba(255,255,255,.92)}
+  .btn-ghost{background:#fff}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Aqua Plus">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <defs>
+            <linearGradient id="dg1" x1="6" y1="3" x2="18" y2="21" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#aeeaff"/><stop offset=".5" stop-color="#2eb6f4"/><stop offset="1" stop-color="#0a6fd0"/>
+            </linearGradient>
+          </defs>
+          <path d="M12 2.5s6.5 7.1 6.5 11.3A6.5 6.5 0 0 1 12 20.5a6.5 6.5 0 0 1-6.5-6.7C5.5 9.6 12 2.5 12 2.5z" fill="url(#dg1)" fill-opacity=".94"/>
+          <path d="M9.4 13.9a2.8 2.8 0 0 0 2.3 3" fill="none" stroke="#fff" stroke-opacity=".88" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="word"><b>Aqua</b><i class="grad">Plus</i></span>
+    </a>
+    <nav class="navlinks">
+      <a href="#why" data-i18n="nav.why"></a>
+      <a href="#save" data-i18n="nav.save"></a>
+      <a href="#how" data-i18n="nav.how"></a>
+      <a href="#prices" data-i18n="nav.prices"></a>
+      <a href="#faq" data-i18n="nav.faq"></a>
+    </nav>
+    <div class="nav-right">
+      <div class="seg" role="group" aria-label="Dil / Язык / Til">
+        <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+        <button type="button" data-lang="uz" aria-pressed="false">UZ</button>
+      </div>
+      <a class="nav-cta" href="#prices" data-i18n="nav.cta"></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-stage">
+        <picture class="hero-pic">
+          <source media="(max-width:900px)" srcset="img/hero-banner-mobile.jpg">
+          <img class="hero-bg" src="img/hero-banner.jpg" width="2400" height="1000" alt=""
+               data-i18n-attr="alt:hero.shotAlt" fetchpriority="high" decoding="async">
+        </picture>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="pill"><i class="dot" aria-hidden="true"></i><span data-i18n="hero.eyebrow"></span></span>
+            <h1 class="bigline">
+              <span data-i18n="hero.big1"></span>
+              <span class="grad" data-i18n="hero.big2"></span>
+            </h1>
+            <p class="hero-sub" data-i18n="hero.sub"></p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" id="heroTg" href="#" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 19 19.1c-.2 1-.8 1.2-1.6.8l-4.4-3.3-2.1 2c-.2.2-.4.4-.9.4l.3-4.5 8.2-7.4c.4-.3-.1-.5-.5-.2L7.9 13.2 3.6 11.8c-.9-.3-.9-.9.2-1.3L20.6 3.3c.8-.3 1.5.2 1.3 1z"/></svg>
+                <span data-i18n="hero.cta1"></span>
+              </a>
+              <a class="btn btn-wa" id="heroWa" href="#" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5 0-2.4-.2-4.8-2.3-2.4-2.1-2.9-3.9-3-4.4-.1-.5.3-1.5.8-1.8.3-.2.7-.2.9-.2.3 0 .4 0 .6.4l.8 1.8c.1.2 0 .4-.1.6l-.5.6c-.1.2-.2.3 0 .6.2.4.8 1.2 1.5 1.8.9.8 1.5 1 1.8 1.1.2.1.4 0 .5-.1l.7-.7c.2-.2.3-.2.6-.1l1.7.9c.3.2.3.3.3.6 0 .1 0 .5-.1 1z"/></svg>
+                <span data-i18n="hero.cta2"></span>
+              </a>
+            </div>
+            <ul class="trust">
+              <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></i><span data-i18n="hero.trust1"></span></li>
+              <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></i><span data-i18n="hero.trust2"></span></li>
+              <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></i><span data-i18n="hero.trust3"></span></li>
+            </ul>
+          </div>
+
+        </div>
+
+        <div class="hero-stats">
+          <div class="hstat"><span class="n" data-i18n="stats.1.n"></span><span class="t" data-i18n="stats.1.t"></span></div>
+          <div class="hstat"><span class="n" data-i18n="stats.2.n"></span><span class="t" data-i18n="stats.2.t"></span></div>
+          <div class="hstat"><span class="n" data-i18n="stats.3.n"></span><span class="t" data-i18n="stats.3.t"></span></div>
+          <div class="hstat"><span class="n" data-i18n="stats.4.n"></span><span class="t" data-i18n="stats.4.t"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- O'RNATISH -->
+  <section id="work">
+    <div class="wrap sec">
+      <div class="sec-head">
+        <span class="eyebrow" data-i18n="work.eyebrow"></span>
+        <h2 data-i18n="work.title"></h2>
+        <p class="lede" data-i18n="work.sub"></p>
+      </div>
+
+      <div class="grid g2">
+        <figure class="shotcard glass">
+          <div class="pic">
+            <img src="img/montaj.jpg" width="1280" height="1170" alt="" data-pic="work1"
+                 data-i18n-attr="alt:work.1.t" loading="lazy" decoding="async">
+            <button type="button" class="picedit" data-picedit="work1" data-i18n="admin.picBtn"></button>
+          </div>
+          <figcaption>
+            <span class="step">01</span>
+            <b data-i18n="work.1.t"></b>
+            <p data-i18n="work.1.d"></p>
+          </figcaption>
+        </figure>
+
+        <figure class="shotcard glass">
+          <div class="pic">
+            <img src="img/natija.jpg" width="1280" height="1170" alt="" data-pic="work2"
+                 data-i18n-attr="alt:work.2.t" loading="lazy" decoding="async">
+            <button type="button" class="picedit" data-picedit="work2" data-i18n="admin.picBtn"></button>
+          </div>
+          <figcaption>
+            <span class="step">02</span>
+            <b data-i18n="work.2.t"></b>
+            <p data-i18n="work.2.d"></p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <p class="pic-note" data-i18n="work.note"></p>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section id="why">
+    <div class="wrap sec">
+      <div class="sec-head">
+        <span class="eyebrow" data-i18n="problem.eyebrow"></span>
+        <h2 data-i18n="problem.title"></h2>
+        <p class="lede" data-i18n="problem.sub"></p>
+      </div>
+      <div class="grid g4">
+        <div class="card glass">
+          <span class="pico" aria-hidden="true">
+            <svg viewBox="0 0 40 40">
+              <circle cx="11" cy="8.5" r="3.9" fill="#0e4a89"/>
+              <path d="M12 14v8" stroke="#0e4a89" stroke-width="7" stroke-linecap="round"/>
+              <path d="M10 23.5l-2.5 9.5" stroke="#0e4a89" stroke-width="4.2" stroke-linecap="round"/>
+              <path d="M14 23.5l4 5-1 4.5" stroke="#0e4a89" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+              <rect x="21" y="15" width="14" height="18" rx="4.5" fill="#1584dc"/>
+              <rect x="25.5" y="10.5" width="5" height="5" fill="#0b4f93"/>
+              <rect x="23.5" y="7" width="9" height="4.5" rx="2.2" fill="#0b4f93"/>
+              <path d="M16 17.5l6 2M16 22.5l6 2" stroke="#0e4a89" stroke-width="4" stroke-linecap="round"/>
+              <path d="M3.5 7.5c-1.4-1.8-1.4-3.7 0-5.5M7.5 5c-1-1.3-1-2.6 0-3.9" stroke="#e8933c" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+            </svg>
+          </span>
+          <h3 data-i18n="problem.1.t"></h3><p data-i18n="problem.1.d"></p><span class="spec" data-i18n="problem.1.s"></span>
+        </div>
+        <div class="card glass">
+          <span class="pico" aria-hidden="true">
+            <svg viewBox="0 0 40 40">
+              <rect x="4" y="13" width="17" height="22" rx="5" fill="#bcdff8" stroke="#5aa8de" stroke-width="2"/>
+              <rect x="9" y="8" width="7" height="6" fill="#dcefff" stroke="#5aa8de" stroke-width="2"/>
+              <rect x="7" y="3.5" width="11" height="5" rx="2.5" fill="#5aa8de"/>
+              <circle cx="28" cy="26" r="10.5" fill="#fff" stroke="#0e6fc0" stroke-width="2.8"/>
+              <path d="M28 26v-5.5M28 26l4.5 3" stroke="#0b4f93" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+              <circle cx="36" cy="9" r="3.6" fill="#e8933c"/>
+            </svg>
+          </span>
+          <h3 data-i18n="problem.2.t"></h3><p data-i18n="problem.2.d"></p><span class="spec" data-i18n="problem.2.s"></span>
+        </div>
+        <div class="card glass">
+          <span class="pico" aria-hidden="true">
+            <svg viewBox="0 0 40 40">
+              <rect x="8" y="15" width="18" height="21" rx="5" fill="#bcdff8" stroke="#5aa8de" stroke-width="2"/>
+              <path d="M10 25h14v6a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5z" fill="#1584dc"/>
+              <rect x="13" y="9" width="8" height="7" fill="#eaf5ff" stroke="#5aa8de" stroke-width="2"/>
+              <path d="M27 11l7-4 2.6 4.6-7 4z" fill="#e8933c"/>
+              <g fill="#9a8560"><circle cx="30" cy="22" r="2.1"/><circle cx="35" cy="29" r="1.6"/><circle cx="4" cy="24" r="1.7"/><circle cx="33" cy="35" r="1.3"/></g>
+            </svg>
+          </span>
+          <h3 data-i18n="problem.3.t"></h3><p data-i18n="problem.3.d"></p><span class="spec" data-i18n="problem.3.s"></span>
+        </div>
+        <div class="card glass">
+          <span class="pico" aria-hidden="true">
+            <svg viewBox="0 0 40 40">
+              <path d="M10 15h15a3 3 0 0 1 3 3v8a8 8 0 0 1-8 8h-7a8 8 0 0 1-8-8v-8a3 3 0 0 1 3-3z" fill="#dcefff" stroke="#5aa8de" stroke-width="2.2"/>
+              <path d="M7 26h21a8 8 0 0 1-8 8h-7a8 8 0 0 1-6-8z" fill="#e3c88f"/>
+              <path d="M7 27c2.5-3 4.5 1.5 7-1.5s4.5 2 7-1 4.5 1.5 7-1" fill="none" stroke="#cbab6e" stroke-width="2" stroke-linecap="round"/>
+              <path d="M28 18h4l4 6-4 2.5-4-4z" fill="#cfe4f8" stroke="#5aa8de" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M8 19c-4 1-6 4-6 7s2 5 4 6" fill="none" stroke="#5aa8de" stroke-width="2.6" stroke-linecap="round"/>
+              <rect x="11" y="11" width="14" height="4.5" rx="2.2" fill="#9fd0f2"/>
+              <path d="M15 8c-2-2 1-3 0-5M22 8c-2-2 1-3 0-5" stroke="#9fd0f2" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+            </svg>
+          </span>
+          <h3 data-i18n="problem.4.t"></h3><p data-i18n="problem.4.d"></p><span class="spec" data-i18n="problem.4.s"></span>
+        </div>
+      </div>
+
+      <div class="tds glass">
+        <div>
+          <h3 data-i18n="tds.title"></h3>
+          <p class="note" data-i18n="tds.note"></p>
+        </div>
+        <div class="chart">
+          <div class="row">
+            <div class="top"><b data-i18n="tds.beforeLbl"></b><span class="v" id="tdsBefore"></span></div>
+            <div class="track"><div class="fill bad" id="barBefore" style="width:88%"></div></div>
+          </div>
+          <div class="row">
+            <div class="top"><b data-i18n="tds.afterLbl"></b><span class="v" id="tdsAfter" style="color:var(--accent)"></span></div>
+            <div class="track"><div class="fill good" id="barAfter" style="width:5%"></div></div>
+          </div>
+          <div class="axis"><span>0</span><span id="axMid">200</span><span id="axMax">400 ppm</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAVINGS -->
+  <section id="save">
+    <div class="wrap" style="padding-block:clamp(8px,1.6vw,18px)">
+      <div class="save-stage sky">
+        <div class="sec-head pane">
+          <span class="eyebrow" data-i18n="save.eyebrow"></span>
+          <h2 data-i18n="save.title"></h2>
+          <p class="lede" data-i18n="save.sub"></p>
+        </div>
+
+        <div class="save-grid">
+          <div class="slider-box glass">
+            <span class="lbl" data-i18n="save.sliderLbl"></span>
+            <span class="big"><span id="bottleCount">8</span><span data-i18n="save.unit"></span></span>
+            <input type="range" id="bottleRange" min="1" max="24" step="1" value="8"
+                   data-i18n-attr="aria-label:save.sliderLbl">
+            <span class="unitprice" id="bottlePrice"></span>
+          </div>
+
+          <div class="compare">
+            <div class="cmp shop glass">
+              <span class="k" data-i18n="save.shopK"></span>
+              <span class="amt" id="shopYear"></span>
+              <span class="bar"><i id="shopBar" style="width:100%"></i></span>
+            </div>
+            <div class="cmp filt glass">
+              <span class="k" data-i18n="save.filtK"></span>
+              <span class="amt" id="filtYear"></span>
+              <span class="bar"><i id="filtBar" style="width:20%"></i></span>
+            </div>
+            <div class="save-out">
+              <span class="k" data-i18n="save.saveK"></span>
+              <span class="amt" id="saveYear"></span>
+            </div>
+          </div>
+        </div>
+        <p class="save-note" data-i18n="save.note"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section id="how">
+    <div class="wrap sec">
+      <div class="sec-head">
+        <span class="eyebrow" data-i18n="how.eyebrow"></span>
+        <h2 data-i18n="how.title"></h2>
+        <p class="lede" data-i18n="how.sub"></p>
+      </div>
+      <div class="steps-list glass">
+        <div class="step-row"><span class="num">1</span><div><b data-i18n="how.1.t"></b><p data-i18n="how.1.d"></p></div><span class="sp" data-i18n="how.1.s"></span></div>
+        <div class="step-row"><span class="num">2</span><div><b data-i18n="how.2.t"></b><p data-i18n="how.2.d"></p></div><span class="sp" data-i18n="how.2.s"></span></div>
+        <div class="step-row"><span class="num">3</span><div><b data-i18n="how.3.t"></b><p data-i18n="how.3.d"></p></div><span class="sp" data-i18n="how.3.s"></span></div>
+        <div class="step-row"><span class="num">4</span><div><b data-i18n="how.4.t"></b><p data-i18n="how.4.d"></p></div><span class="sp" data-i18n="how.4.s"></span></div>
+        <div class="step-row"><span class="num">5</span><div><b data-i18n="how.5.t"></b><p data-i18n="how.5.d"></p></div><span class="sp" data-i18n="how.5.s"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICES -->
+  <section id="prices">
+    <div class="wrap sec">
+      <div class="sec-head">
+        <span class="eyebrow" data-i18n="prices.eyebrow"></span>
+        <h2 data-i18n="prices.title"></h2>
+        <p class="lede" data-i18n="prices.sub"></p>
+      </div>
+      <div class="plans">
+        <div class="plan glass">
+          <div class="planpic">
+            <img src="img/plan-standart.png" width="536" height="823" alt=""
+                 data-i18n-attr="alt:plans.1.name" loading="lazy" decoding="async">
+          </div>
+          <div class="pname"><strong data-i18n="plans.1.name"></strong><span data-i18n="plans.1.sub"></span></div>
+          <div class="price"><span class="amt" data-i18n="plans.1.price"></span><span class="cur" data-i18n="cur"></span></div>
+          <ul class="feats" data-feats="1"></ul>
+          <button type="button" class="btn btn-ghost plan-cta" data-plan="1" data-i18n="prices.cta"></button>
+        </div>
+        <div class="plan hot">
+          <span class="tag" data-i18n="prices.badge"></span>
+          <div class="planpic">
+            <img src="img/plan-premium.png" width="480" height="649" alt=""
+                 data-i18n-attr="alt:plans.2.name" loading="lazy" decoding="async">
+          </div>
+          <div class="pname"><strong data-i18n="plans.2.name"></strong><span data-i18n="plans.2.sub"></span></div>
+          <div class="price"><span class="amt" data-i18n="plans.2.price"></span><span class="cur" data-i18n="cur"></span></div>
+          <ul class="feats" data-feats="2"></ul>
+          <button type="button" class="btn btn-primary plan-cta" data-plan="2" data-i18n="prices.cta"></button>
+        </div>
+      </div>
+      <p class="plan-foot" data-i18n="prices.foot"></p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap sec">
+      <div class="sec-head">
+        <span class="eyebrow" data-i18n="faq.eyebrow"></span>
+        <h2 data-i18n="faq.title"></h2>
+      </div>
+      <div class="faq glass" id="faqList"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#top" style="margin-bottom:6px" aria-label="Aqua Plus">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <defs>
+              <linearGradient id="dg2" x1="6" y1="3" x2="18" y2="21" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#aeeaff"/><stop offset=".5" stop-color="#2eb6f4"/><stop offset="1" stop-color="#0a6fd0"/>
+              </linearGradient>
+            </defs>
+            <path d="M12 2.5s6.5 7.1 6.5 11.3A6.5 6.5 0 0 1 12 20.5a6.5 6.5 0 0 1-6.5-6.7C5.5 9.6 12 2.5 12 2.5z" fill="url(#dg2)" fill-opacity=".94"/>
+            <path d="M9.4 13.9a2.8 2.8 0 0 0 2.3 3" fill="none" stroke="#fff" stroke-opacity=".88" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="word"><b>Aqua</b><i class="grad">Plus</i></span>
+      </a>
+      <p class="ft" data-i18n="footer.tag"></p>
+    </div>
+
+    <div class="ft-links">
+      <a class="btn btn-primary" id="ftTg" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 19 19.1c-.2 1-.8 1.2-1.6.8l-4.4-3.3-2.1 2c-.2.2-.4.4-.9.4l.3-4.5 8.2-7.4c.4-.3-.1-.5-.5-.2L7.9 13.2 3.6 11.8c-.9-.3-.9-.9.2-1.3L20.6 3.3c.8-.3 1.5.2 1.3 1z"/></svg>
+        <span data-i18n="hero.cta1"></span>
+        <i class="tap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.4 3.1 18.3 9.7l-5.1 1.6-1.6 5.1L5.4 3.1z"/></svg></i>
+      </a>
+      <a class="btn btn-wa" id="ftWa" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5 0-2.4-.2-4.8-2.3-2.4-2.1-2.9-3.9-3-4.4-.1-.5.3-1.5.8-1.8.3-.2.7-.2.9-.2.3 0 .4 0 .6.4l.8 1.8c.1.2 0 .4-.1.6l-.5.6c-.1.2-.2.3 0 .6.2.4.8 1.2 1.5 1.8.9.8 1.5 1 1.8 1.1.2.1.4 0 .5-.1l.7-.7c.2-.2.3-.2.6-.1l1.7.9c.3.2.3.3.3.6 0 .1 0 .5-.1 1z"/></svg>
+        <span data-i18n="hero.cta2"></span>
+        <i class="tap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.4 3.1 18.3 9.7l-5.1 1.6-1.6 5.1L5.4 3.1z"/></svg></i>
+      </a>
+    </div>
+
+    <p class="ft">
+      <span data-i18n="footer.rights"></span>
+      <br>
+      <button type="button" class="admin-open" id="adminOpen" data-i18n="footer.admin"></button>
+    </p>
+  </div>
+</footer>
+
+<div class="pickback" id="pickBack" hidden>
+  <div class="pick" role="dialog" aria-modal="true" aria-labelledby="pickTitle">
+    <h4 id="pickTitle" data-i18n="pick.title"></h4>
+    <p class="psub" data-i18n="pick.sub"></p>
+    <a class="btn btn-primary" id="pickTg" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 19 19.1c-.2 1-.8 1.2-1.6.8l-4.4-3.3-2.1 2c-.2.2-.4.4-.9.4l.3-4.5 8.2-7.4c.4-.3-.1-.5-.5-.2L7.9 13.2 3.6 11.8c-.9-.3-.9-.9.2-1.3L20.6 3.3c.8-.3 1.5.2 1.3 1z"/></svg>
+      <span data-i18n="pick.tg"></span>
+    </a>
+    <a class="btn btn-wa" id="pickWa" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5 0-2.4-.2-4.8-2.3-2.4-2.1-2.9-3.9-3-4.4-.1-.5.3-1.5.8-1.8.3-.2.7-.2.9-.2.3 0 .4 0 .6.4l.8 1.8c.1.2 0 .4-.1.6l-.5.6c-.1.2-.2.3 0 .6.2.4.8 1.2 1.5 1.8.9.8 1.5 1 1.8 1.1.2.1.4 0 .5-.1l.7-.7c.2-.2.3-.2.6-.1l1.7.9c.3.2.3.3.3.6 0 .1 0 .5-.1 1z"/></svg>
+      <span data-i18n="pick.wa"></span>
+    </a>
+    <p class="pickhint" id="pickHint" role="status"></p>
+    <button type="button" class="pickclose" id="pickClose" data-i18n="pick.close"></button>
+  </div>
+</div>
+
+<script id="site-overrides" type="application/json">{}</script>
+
+<script>
+/* ============================================================
+   1) O'ZGARTIRILADIGAN MA'LUMOTLAR — faqat shu blok
+   ============================================================ */
+var CONTACT = {
+  phone:    "+90 5XX XXX XX XX",
+  telegram: "NBM82",
+  whatsapp: "380634280441"
+};
+
+var NUMBERS = {
+  bottlePrice: 120,   // 19 L damacana narxi (TL)
+  filterYear:  1200,  // yiliga kartrij almashtirish (TL)
+  tdsBefore:   350,   // filtrgacha TDS (ppm)
+  tdsAfter:    18     // filtrdan keyin TDS (ppm)
+};
+
+/* o'rnatish bo'limidagi ikki rasm — admin paneldan almashtiriladi */
+var PICS = {
+  work1: "img/montaj.jpg",
+  work2: "img/natija.jpg"
+};
+
+/* Bulut baza (Firebase Realtime Database).
+   url to'ldirilsa — admin paneldagi o'zgarish hammaga darhol chiqadi.
+   Bo'sh bo'lsa — o'zgarish faqat shu qurilmada qoladi. */
+var CLOUD = {
+  url:  "https://aqua-plus-a5b73-default-rtdb.europe-west1.firebasedatabase.app",
+  node: "site",      // baza ichidagi kalit
+  pin:  "198244"     // yozish uchun kod (Firebase qoidalarida ham shu turadi)
+};
+
+/* ============================================================
+   2) UCH TILLI KONTENT
+   ============================================================ */
+var I18N = {
+  tr: {
+    cur:"₺", locale:"tr-TR",
+    nav:{why:"Neden filtre",save:"Hesapla",how:"Nasıl çalışır",prices:"Fiyatlar",faq:"Sorular",cta:"Fiyat al"},
+    hero:{
+      eyebrow:"İstanbul · musluk tipi su arıtma",
+      big1:"Artık marketten",
+      big2:"su almayacaksınız.",
+      sub:"Mutfağınıza ayrı bir musluk takıyoruz. Temiz içme suyu doğrudan musluktan akıyor — damacana taşımak, sipariş beklemek, boş şişe biriktirmek yok.",
+      cta1:"Telegram'dan yaz",
+      cta2:"WhatsApp'tan sor",
+      trust1:"Montaj dahil",
+      trust2:"2 yıl garanti",
+      trust3:"Ücretsiz su testi",
+      meterLbl:"Filtreden sonra",
+      chipLbl:"Ayda damacana",
+      chipUnit:"adet",
+      shotAlt:"Aqua Plus su arıtma cihazlarının iki modeli"
+    },
+    stats:{
+      1:{n:"5", t:"arıtma aşaması"},
+      2:{n:"0.0001 µm", t:"membran gözenek boyutu"},
+      3:{n:"20–30 dakika", t:"kurulum süresi"},
+      4:{n:"2 yıl", t:"sisteme garanti"}
+    },
+    work:{
+      eyebrow:"Kurulum",
+      title:"Evyenin altına girer, tezgâhta tek musluk kalır",
+      sub:"Cihaz dolabın içinde durur; dışarıda görünen tek şey ince bir içme suyu musluğudur.",
+      1:{t:"Tezgâh altı montaj",
+         d:"Sistem evyenin altındaki dolaba askıyla sabitlenir, tank yanına yerleşir. Su hattına bağlanır, basınç ve sızdırmazlık kontrol edilir."},
+      2:{t:"Kurulumdan sonra",
+         d:"Tezgâha ince krom bir musluk çıkar. İçme suyu doğrudan buradan akar; ana musluk ve dolap eskisi gibi kullanılır."},
+      note:"Yerleşim ve bağlantılar mutfağa göre değişebilir."
+    },
+    problem:{
+      eyebrow:"Neden filtre",
+      title:"Damacana yerine musluk",
+      sub:"Damacana suyu kolay görünür, ama her hafta aynı işleri geri getirir.",
+      1:{t:"Taşıma derdi", d:"19 kg'ı her hafta siz taşıyorsunuz.", s:"19 kg · haftada 1–3 kez"},
+      2:{t:"Bekleme ve stok", d:"Geç gelirse su biter. Boş damacana yer kaplar.", s:"teslimat süresi değişken"},
+      3:{t:"Açık damacana", d:"Günlerce açık kalır, pompa temizlik ister.", s:"depozito + bakım"},
+      4:{t:"Kireç ve klor", d:"Kireç çaydanlıkta, klor suyun tadında.", s:"ilçeye göre değişir"}
+    },
+    tds:{
+      title:"Sonuç ölçülebilir",
+      note:"TDS, suda çözünmüş toplam mineral ve tuz miktarıdır. Değerler ilçenize ve bina tesisatına göre değişir — kesin ölçümü kurulumdan önce yerinde yapıyoruz.",
+      beforeLbl:"Musluk suyu",
+      afterLbl:"Aqua Plus'tan sonra"
+    },
+    save:{
+      eyebrow:"Hesap",
+      title:"Damacana bir yılda ne kadar tutuyor?",
+      sub:"Ayda kaç damacana kullandığınızı seçin — yıllık farkı görün.",
+      sliderLbl:"Ayda kaç damacana?",
+      unit:"adet / ay",
+      shopK:"Damacana · yıllık",
+      filtK:"Aqua Plus · yıllık filtre değişimi",
+      saveK:"Yılda farkınız",
+      note:"Hesap, damacana fiyatı ve yıllık kartuş değişimi üzerinden yapılır; cihazın kurulum bedeli ilk yıl ayrıca ödenir. Rakamlar örnek değerlerdir."
+    },
+    how:{
+      eyebrow:"Teknoloji",
+      title:"Su 5 aşamadan geçer",
+      sub:"Her aşama kendi payını tutar; sonraki aşama öncekinin geçirdiğini alır.",
+      1:{t:"Tortu filtresi", d:"Kum, pas ve bulanıklığı tutar, membranı korur.", s:"5 mikron"},
+      2:{t:"Granül karbon", d:"Kloru, kokuyu ve yabancı tadı emer.", s:"GAC"},
+      3:{t:"Blok karbon", d:"Kalan ince organik kalıntıları alır.", s:"CTO · 1 mikron"},
+      4:{t:"RO membran", d:"Çözünmüş tuzlar, ağır metaller, bakteri ve virüsler.", s:"0.0001 µm"},
+      5:{t:"Mineral + son filtre", d:"Kalsiyum ve magnezyumu geri verir, tadı dengeler.", s:"pH 7.0–7.5"}
+    },
+    prices:{
+      eyebrow:"Fiyatlar",
+      title:"İki paket, tek seferlik kurulum",
+      sub:"Fiyata cihaz, montaj malzemeleri ve işçilik dahildir.",
+      badge:"En çok seçilen",
+      cta:"Bu paketi sor",
+      foot:"Kartuş değişimi yılda bir kez önerilir. Taksit seçenekleri için yazın."
+    },
+    plans:{
+      1:{name:"Standart", sub:"2–3 kişilik mutfak", price:"6.500",
+         f:["5 aşamalı arıtma","50 GPD membran","10 L tank","Ayrı musluk (krom)","Montaj dahil","2 yıl garanti"]},
+      2:{name:"Premium", sub:"3–5 kişilik aile · tam donanım", price:"8.000",
+         f:["7 aşama + mineral + UV","75 GPD membran","12 L tank","Basınç pompalı","Dijital TDS göstergesi","Montaj dahil","3 yıl garanti","İlk kartuş değişimi ücretsiz"]}
+    },
+    faq:{
+      eyebrow:"Soru-cevap",
+      title:"En çok sorulanlar",
+      items:[
+        {q:"Mutfağımda yer var mı?", a:"Sistem evyenin altındaki dolaba yerleşir, yaklaşık bir market poşeti kadar yer kaplar. Tezgâha sadece ince bir musluk çıkar."},
+        {q:"Kartuşlar ne sıklıkla değişir?", a:"İlk üç aşama yılda bir, membran ise 2–3 yılda bir değişir. Süre suyun sertliğine ve kullanım miktarına göre değişir."},
+        {q:"Su basıncı düşükse çalışır mı?", a:"Basınç 2.5 bar altındaysa basınç pompalı kurulum yapıyoruz. Pompa Premium pakette dahildir."},
+        {q:"Faydalı mineraller gidiyor mu?", a:"RO membran çözünmüş her şeyi tutar; bu yüzden Premium pakette mineral kartuşu kalsiyum ve magnezyumu geri verir."},
+        {q:"Kiracıyım, taşınınca ne olur?", a:"Sistem sökülüp yeni evinize takılabilir. Sökme ve yeniden montaj için bizi aramanız yeterli."}
+      ]
+    },
+    contact:{
+      eyebrow:"İletişim",
+      title:"Suyunuzu ücretsiz ölçelim",
+      sub:"Adınızı ve numaranızı bırakın — mesaj Telegram veya WhatsApp'ta hazır doldurulmuş açılır.",
+      phoneK:"Telefon", msgK:"Mesajlaşma", areaK:"Hizmet bölgesi", hoursK:"Çalışma saatleri",
+      area:"İstanbul geneli",
+      hours:"Pazartesi–Pazar, 09:00–20:00",
+      copy:"Kopyala", copied:"Kopyalandı"
+    },
+    pick:{
+      title:"Nereden yazalım?",
+      sub:"Mesaj seçtiğiniz uygulamada hazır açılır.",
+      tg:"Telegram'dan yaz", wa:"WhatsApp'tan yaz",
+      copied:"Mesaj kopyalandı — Telegram'a yapıştırın.",
+      close:"Vazgeç"
+    },
+    form:{
+      name:"Adınız", namePh:"Örnek: Mehmet",
+      phone:"Telefon numaranız", phonePh:"+90 5__ ___ __ __",
+      plan:"Hangi paket ilginizi çekiyor?", plan0:"Henüz bilmiyorum — danışmak istiyorum",
+      note:"Not (zorunlu değil)", notePh:"Örnek: 4 kişilik aile, Kadıköy",
+      sendTg:"Telegram'dan gönder", sendWa:"WhatsApp'tan gönder",
+      hintIdle:"Mesaj metnini biz hazırlıyoruz — size sadece «gönder» kalıyor.",
+      hintErr:"Lütfen ad ve telefon numarasını doldurun.",
+      hintCopied:"Mesaj kopyalandı — Telegram penceresine yapıştırıp gönderin.",
+      msgIntro:"Merhaba! Aqua Plus su arıtma hakkında talep:",
+      mName:"Ad", mPhone:"Telefon", mPlan:"Paket", mNote:"Not"
+    },
+    footer:{tag:"Aqua Plus — İstanbul'da su arıtma sistemleri kurulumu ve servisi.", rights:"© 2026 Aqua Plus", admin:"Yönetim"},
+    admin:{
+      title:"Yönetim paneli", sub:"metinler ve fiyatlar",
+      gate:"Devam etmek için erişim kodunu girin.", gateBtn:"Gir", wrong:"Kod hatalı.",
+      tabSet:"Ayarlar", search:"Alan ara…",
+      save:"Kaydet", reset:"Sıfırla", copy:"JSON kopyala", publish:"Siteye yayınla", close:"Kapat",
+      saved:"Kaydedildi — bu cihazda görünüyor. Herkese göstermek için yandaki düğmeye basın.",
+      copied:"JSON kopyalandı.",
+      published:"Yayınlandı — artık herkes bu hâlini görüyor.",
+      download:"Dosyayı indir",
+      downloaded:"index.html indirildi — sitenize yeniden yükleyin (Netlify → Deploys).",
+      picBtn:"Fotoğrafı değiştir",
+      picSet:"Fotoğraf değişti — «Kaydet»e basmayı unutmayın.",
+      picFail:"Bu dosya okunamadı. Başka bir fotoğraf seçin.",
+      pubFail:"Yayınlanamadı. Tekrar deneyin.",
+      pubNo:"Yayınlama bu ortamda kullanılamıyor; değişiklikler bu cihazda saklandı.",
+      resetAsk:"Tüm değişiklikler silinsin mi?",
+      numsBtn:"Sayılar", listBtn:"Tüm alanlar", exit:"Çık",
+      allBtn:"Aynı metin",
+      autoBtn:"Otomatik çeviri",
+      autoOn:"Bir dilde yazdığınız metin diğer iki dile otomatik çevrilir.",
+      autoOff:"Çeviri kapalı — yazdığınız yalnızca seçili dile kaydedilir.",
+      trRun:"Çevriliyor…",
+      trDone:"Diğer dillere çevrildi.",
+      trFail:"Çeviri yapılamadı. İnterneti kontrol edin veya diğer dilleri elle yazın.",
+      allOn:"Yazdığınız metin üç dile de AYNEN kopyalanır — fiyat ve sayılar için. Metin için kullanmayın.",
+      allOff:"Yazdığınız yalnızca seçili dile kaydedilir. Diğer dilleri TR / RU / UZ ile geçip düzenleyin.",
+      tip:"Değiştirmek istediğiniz yazıya tıklayın. Metin diğer dillere otomatik çevrilir. Boş bırakılan liste satırı silinir.",
+      fPhone:"Telefon", fBottle:"Damacana fiyatı", fFilter:"Yıllık kartuş", fBefore:"önce", fAfter:"sonra"
+    }
+  },
+
+  ru: {
+    cur:"₺", locale:"ru-RU",
+    nav:{why:"Зачем фильтр",save:"Расчёт",how:"Как работает",prices:"Цены",faq:"Вопросы",cta:"Узнать цену"},
+    hero:{
+      eyebrow:"Стамбул · фильтр с отдельным краном",
+      big1:"Больше не покупаете",
+      big2:"воду в магазине.",
+      sub:"Ставим на кухне отдельный кран. Чистая питьевая вода течёт прямо из него — не нужно таскать бутыли, ждать доставку и копить пустую тару.",
+      cta1:"Написать в Telegram",
+      cta2:"Спросить в WhatsApp",
+      trust1:"Установка включена",
+      trust2:"Гарантия 2 года",
+      trust3:"Бесплатный замер",
+      meterLbl:"После фильтра",
+      chipLbl:"Бутылей в месяц",
+      chipUnit:"шт.",
+      shotAlt:"Две модели фильтров Aqua Plus"
+    },
+    stats:{
+      1:{n:"5", t:"ступеней очистки"},
+      2:{n:"0.0001 µm", t:"размер пор мембраны"},
+      3:{n:"20–30 минут", t:"время установки"},
+      4:{n:"2 года", t:"гарантия на систему"}
+    },
+    work:{
+      eyebrow:"Установка",
+      title:"Помещается под мойку, на столешнице — один кран",
+      sub:"Система стоит в шкафу; снаружи виден только тонкий кран для питьевой воды.",
+      1:{t:"Монтаж под мойкой",
+         d:"Система крепится на кронштейн в шкафу под мойкой, бак ставится рядом. Подключается к водопроводу, проверяется давление и герметичность."},
+      2:{t:"После установки",
+         d:"На столешницу выводится тонкий хромированный кран. Питьевая вода идёт прямо из него; основной смеситель и шкаф используются как прежде."},
+      note:"Расположение и подключение зависят от кухни."
+    },
+    problem:{
+      eyebrow:"Зачем фильтр",
+      title:"Вместо бутылей — кран",
+      sub:"Бутилированная вода кажется простым решением, но каждую неделю возвращает одни и те же хлопоты.",
+      1:{t:"Таскать тяжело", d:"19 кг вы носите каждую неделю.", s:"19 кг · 1–3 раза в неделю"},
+      2:{t:"Ожидание и запас", d:"Привезут поздно — воды нет. Пустые бутыли занимают место.", s:"срок доставки плавает"},
+      3:{t:"Открытая бутыль", d:"Стоит открытой днями, помпу надо чистить.", s:"залог + обслуживание"},
+      4:{t:"Накипь и хлор", d:"Накипь в чайнике, хлор — во вкусе.", s:"зависит от района"}
+    },
+    tds:{
+      title:"Результат можно измерить",
+      note:"TDS — общее количество растворённых солей и минералов. Значения зависят от района и домовых труб: точный замер делаем на месте перед установкой.",
+      beforeLbl:"Вода из крана",
+      afterLbl:"После Aqua Plus"
+    },
+    save:{
+      eyebrow:"Расчёт",
+      title:"Сколько бутилированная вода стоит за год?",
+      sub:"Укажите, сколько бутылей уходит в месяц — увидите разницу за год.",
+      sliderLbl:"Сколько бутылей в месяц?",
+      unit:"шт. / месяц",
+      shopK:"Бутыли · за год",
+      filtK:"Aqua Plus · замена картриджей за год",
+      saveK:"Разница за год",
+      note:"Расчёт по цене бутыли и годовой замене картриджей; стоимость самой системы оплачивается один раз в первый год. Цифры приведены как пример."
+    },
+    how:{
+      eyebrow:"Технология",
+      title:"Вода проходит 5 ступеней",
+      sub:"Каждая ступень забирает свою фракцию; следующая берёт то, что пропустила предыдущая.",
+      1:{t:"Механический фильтр", d:"Песок, ржавчина и мутность — защищает мембрану.", s:"5 микрон"},
+      2:{t:"Гранулированный уголь", d:"Поглощает хлор, запах и посторонний привкус.", s:"GAC"},
+      3:{t:"Прессованный уголь", d:"Убирает остатки мелкой органики.", s:"CTO · 1 микрон"},
+      4:{t:"RO-мембрана", d:"Растворённые соли, тяжёлые металлы, бактерии и вирусы.", s:"0.0001 µm"},
+      5:{t:"Минерализатор", d:"Возвращает кальций и магний, выравнивает вкус.", s:"pH 7.0–7.5"}
+    },
+    prices:{
+      eyebrow:"Цены",
+      title:"Два комплекта, установка один раз",
+      sub:"В цену входит система, монтажные материалы и работа.",
+      badge:"Выбирают чаще всего",
+      cta:"Запросить комплект",
+      foot:"Замену картриджей рекомендуем раз в год. Про рассрочку напишите нам."
+    },
+    plans:{
+      1:{name:"Стандарт", sub:"Кухня на 2–3 человека", price:"6.500",
+         f:["5 ступеней очистки","Мембрана 50 GPD","Бак 10 л","Отдельный кран (хром)","Установка включена","Гарантия 2 года"]},
+      2:{name:"Премиум", sub:"Семья 3–5 человек · полная комплектация", price:"8.000",
+         f:["7 ступеней + минерализатор + УФ","Мембрана 75 GPD","Бак 12 л","С насосом","Цифровой TDS-монитор","Установка включена","Гарантия 3 года","Первая замена картриджей бесплатно"]}
+    },
+    faq:{
+      eyebrow:"Вопросы и ответы",
+      title:"Что спрашивают чаще всего",
+      items:[
+        {q:"Хватит ли места на кухне?", a:"Система помещается в шкаф под мойкой и занимает примерно объём пакета из магазина. На столешницу выводится только тонкий кран."},
+        {q:"Как часто менять картриджи?", a:"Первые три ступени — раз в год, мембрана — раз в 2–3 года. Срок зависит от жёсткости воды и расхода."},
+        {q:"А если давление воды слабое?", a:"При давлении ниже 2.5 бар ставим насос повышения давления. В комплекте «Премиум» он уже включён."},
+        {q:"Уходят ли полезные минералы?", a:"Мембрана задерживает всё растворённое, поэтому в «Премиуме» стоит минерализатор: он возвращает кальций и магний."},
+        {q:"Я снимаю квартиру — что при переезде?", a:"Систему можно снять и установить на новом месте. Достаточно позвонить нам: демонтаж и повторный монтаж делаем сами."}
+      ]
+    },
+    contact:{
+      eyebrow:"Контакты",
+      title:"Замерим вашу воду бесплатно",
+      sub:"Оставьте имя и номер — сообщение откроется в Telegram или WhatsApp уже заполненным.",
+      phoneK:"Телефон", msgK:"Мессенджеры", areaK:"Зона обслуживания", hoursK:"Время работы",
+      area:"Весь Стамбул",
+      hours:"Понедельник–воскресенье, 09:00–20:00",
+      copy:"Копировать", copied:"Скопировано"
+    },
+    pick:{
+      title:"Где написать?",
+      sub:"Сообщение откроется уже заполненным.",
+      tg:"Написать в Telegram", wa:"Написать в WhatsApp",
+      copied:"Текст скопирован — вставьте в Telegram.",
+      close:"Отмена"
+    },
+    form:{
+      name:"Ваше имя", namePh:"Например: Дилшод",
+      phone:"Номер телефона", phonePh:"+90 5__ ___ __ __",
+      plan:"Какой комплект интересует?", plan0:"Пока не знаю — нужна консультация",
+      note:"Комментарий (необязательно)", notePh:"Например: семья 4 человека, Кадыкёй",
+      sendTg:"Отправить в Telegram", sendWa:"Отправить в WhatsApp",
+      hintIdle:"Текст сообщения подготовим мы — вам останется нажать «отправить».",
+      hintErr:"Пожалуйста, заполните имя и номер телефона.",
+      hintCopied:"Сообщение скопировано — вставьте его в Telegram и отправьте.",
+      msgIntro:"Здравствуйте! Вопрос по фильтру Aqua Plus:",
+      mName:"Имя", mPhone:"Телефон", mPlan:"Комплект", mNote:"Комментарий"
+    },
+    footer:{tag:"Aqua Plus — установка и обслуживание систем очистки воды в Стамбуле.", rights:"© 2026 Aqua Plus", admin:"Управление"},
+    admin:{
+      title:"Панель управления", sub:"тексты и цены",
+      gate:"Введите код доступа, чтобы продолжить.", gateBtn:"Войти", wrong:"Неверный код.",
+      tabSet:"Настройки", search:"Поиск поля…",
+      save:"Сохранить", reset:"Сбросить", copy:"Копировать JSON", publish:"Опубликовать", close:"Закрыть",
+      saved:"Сохранено — видно на этом устройстве. Чтобы показать всем, нажмите кнопку рядом.",
+      copied:"JSON скопирован.",
+      published:"Опубликовано — теперь это видят все.",
+      download:"Скачать файл",
+      downloaded:"index.html скачан — загрузите его на свой сайт (Netlify → Deploys).",
+      picBtn:"Заменить фото",
+      picSet:"Фото заменено — не забудьте нажать «Сохранить».",
+      picFail:"Не удалось прочитать файл. Выберите другое фото.",
+      pubFail:"Не удалось опубликовать. Попробуйте ещё раз.",
+      pubNo:"Публикация здесь недоступна; изменения сохранены на этом устройстве.",
+      resetAsk:"Удалить все изменения?",
+      numsBtn:"Числа", listBtn:"Все поля", exit:"Выйти",
+      allBtn:"Тот же текст",
+      autoBtn:"Автоперевод",
+      autoOn:"Текст, написанный на одном языке, автоматически переводится на два других.",
+      autoOff:"Перевод выключен — текст сохраняется только в выбранный язык.",
+      trRun:"Переводим…",
+      trDone:"Переведено на другие языки.",
+      trFail:"Не удалось перевести. Проверьте интернет или впишите другие языки вручную.",
+      allOn:"Текст копируется во все три языка КАК ЕСТЬ — для цен и чисел. Для текста не используйте.",
+      allOff:"Текст сохраняется только в выбранный язык. Другие языки переключайте кнопками TR / RU / UZ.",
+      tip:"Нажмите на текст, чтобы изменить его. Текст сам переводится на другие языки. Пустая строка списка удаляется.",
+      fPhone:"Телефон", fBottle:"Цена бутыли", fFilter:"Картриджи за год", fBefore:"до", fAfter:"после"
+    }
+  },
+
+  uz: {
+    cur:"₺", locale:"uz-UZ",
+    nav:{why:"Nega filtr",save:"Hisob",how:"Qanday ishlaydi",prices:"Narxlar",faq:"Savollar",cta:"Narxni bilish"},
+    hero:{
+      eyebrow:"Istanbul · kranli suv filtri",
+      big1:"Endi do‘kondan",
+      big2:"suv sotib olmaysiz.",
+      sub:"Oshxonangizga alohida kran o‘rnatamiz. Toza ichimlik suvi to‘g‘ridan-to‘g‘ri krandan oqadi — bidon ko‘tarish, yetkazishni kutish va bo‘sh idish yig‘ish yo‘q.",
+      cta1:"Telegramda yozish",
+      cta2:"WhatsAppda so‘rash",
+      trust1:"O‘rnatish narxga kiradi",
+      trust2:"2 yil kafolat",
+      trust3:"Bepul suv tahlili",
+      meterLbl:"Filtrdan keyin",
+      chipLbl:"Oyiga bidon",
+      chipUnit:"dona",
+      shotAlt:"Aqua Plus suv filtrlarining ikki modeli"
+    },
+    stats:{
+      1:{n:"5", t:"tozalash bosqichi"},
+      2:{n:"0.0001 µm", t:"membrana teshigi o‘lchami"},
+      3:{n:"20–30 daqiqa", t:"o‘rnatish vaqti"},
+      4:{n:"2 yil", t:"tizimga kafolat"}
+    },
+    work:{
+      eyebrow:"O‘rnatish",
+      title:"Rakovina ostiga sig‘adi, stolda bitta kran qoladi",
+      sub:"Tizim shkaf ichida turadi; tashqarida faqat ingichka ichimlik suvi krani ko‘rinadi.",
+      1:{t:"Rakovina ostiga montaj",
+         d:"Tizim rakovina ostidagi shkafga kronshteyn bilan mahkamlanadi, bak yoniga qo‘yiladi. Suv liniyasiga ulanadi, bosim va germetiklik tekshiriladi."},
+      2:{t:"O‘rnatilgandan keyin",
+         d:"Stolga ingichka xrom kran chiqariladi. Ichimlik suvi to‘g‘ridan-to‘g‘ri shundan oqadi; asosiy kran va shkaf avvalgidek ishlatiladi."},
+      note:"Joylashuv va ulanish oshxonaga qarab o‘zgaradi."
+    },
+    problem:{
+      eyebrow:"Nega filtr",
+      title:"Bidon o‘rniga kran",
+      sub:"Do‘kon suvi oson ko‘rinadi, lekin har hafta o‘sha tashvishlarni qaytaradi.",
+      1:{t:"Ko‘tarib yurish", d:"19 kg ni har hafta o‘zingiz ko‘tarasiz.", s:"19 kg · haftasiga 1–3 marta"},
+      2:{t:"Kutish va zaxira", d:"Kech keltirsa — suv yo‘q. Bo‘sh bidonlar joy oladi.", s:"yetkazish vaqti noaniq"},
+      3:{t:"Ochiq bidon", d:"Kunlab ochiq turadi, pompa tozalash talab qiladi.", s:"depozit + xizmat"},
+      4:{t:"Ohak va xlor", d:"Ohak choynakda, xlor suv ta’mida bilinadi.", s:"tumanga qarab o‘zgaradi"}
+    },
+    tds:{
+      title:"Natijani o‘lchab ko‘rsatamiz",
+      note:"TDS — suvda erigan tuz va minerallarning umumiy miqdori. Ko‘rsatkich tumaningiz va bino quvurlariga bog‘liq: aniq o‘lchovni o‘rnatishdan oldin joyida qilamiz.",
+      beforeLbl:"Kran suvi",
+      afterLbl:"Aqua Plus dan keyin"
+    },
+    save:{
+      eyebrow:"Hisob",
+      title:"Do‘kon suvi bir yilda qanchaga tushadi?",
+      sub:"Oyiga nechta bidon ketishini tanlang — yillik farqni ko‘ring.",
+      sliderLbl:"Oyiga nechta bidon?",
+      unit:"dona / oy",
+      shopK:"Bidon suvi · yiliga",
+      filtK:"Aqua Plus · yillik kartrij almashtirish",
+      saveK:"Yillik farq",
+      note:"Hisob bidon narxi va yillik kartrij almashtirish bo‘yicha. Tizimning o‘zi birinchi yili bir marta to‘lanadi. Raqamlar namuna sifatida berilgan."
+    },
+    how:{
+      eyebrow:"Texnologiya",
+      title:"Suv 5 bosqichdan o‘tadi",
+      sub:"Har bir bosqich o‘z zarrasini ushlaydi; keyingisi oldingisi qo‘yib yuborganini oladi.",
+      1:{t:"Mexanik filtr", d:"Qum, zang va loyqalikni ushlaydi, membranani himoya qiladi.", s:"5 mikron"},
+      2:{t:"Granulali ko‘mir", d:"Xlor, hid va yot ta’mni yutadi.", s:"GAC"},
+      3:{t:"Presslangan ko‘mir", d:"Qolgan mayda organik qoldiqlarni oladi.", s:"CTO · 1 mikron"},
+      4:{t:"RO membrana", d:"Erigan tuzlar, og‘ir metallar, bakteriya va viruslar.", s:"0.0001 µm"},
+      5:{t:"Mineralizator", d:"Kaltsiy va magniyni qaytaradi, ta’mni muvozanatlaydi.", s:"pH 7.0–7.5"}
+    },
+    prices:{
+      eyebrow:"Narxlar",
+      title:"Ikkita paket, o‘rnatish bir marta",
+      sub:"Narxga tizim, montaj materiallari va ishchi kuchi kiradi.",
+      badge:"Eng ko‘p tanlanadi",
+      cta:"Shu paketni so‘rash",
+      foot:"Kartrijni yiliga bir marta almashtirish tavsiya etiladi. Bo‘lib to‘lash uchun yozing."
+    },
+    plans:{
+      1:{name:"Standart", sub:"2–3 kishilik oshxona", price:"6.500",
+         f:["5 bosqichli tozalash","50 GPD membrana","10 l bak","Alohida kran (xrom)","O‘rnatish narxga kiradi","2 yil kafolat"]},
+      2:{name:"Premium", sub:"3–5 kishilik oila · to‘liq jihoz", price:"8.000",
+         f:["7 bosqich + mineralizator + UV","75 GPD membrana","12 l bak","Bosim pompasi bilan","Raqamli TDS monitor","O‘rnatish narxga kiradi","3 yil kafolat","Birinchi kartrij almashtirish bepul"]}
+    },
+    faq:{
+      eyebrow:"Savol-javob",
+      title:"Ko‘p beriladigan savollar",
+      items:[
+        {q:"Oshxonamda joy bormi?", a:"Tizim rakovina ostidagi shkafga joylashadi, taxminan bitta bozor paketi hajmida joy egallaydi. Stolga faqat ingichka kran chiqadi."},
+        {q:"Kartrij qancha vaqtda almashtiriladi?", a:"Dastlabki uch bosqich yiliga bir marta, membrana esa 2–3 yilda. Muddat suv qattiqligi va sarfga bog‘liq."},
+        {q:"Suv bosimi past bo‘lsa ishlaydimi?", a:"Bosim 2.5 bardan past bo‘lsa, bosim pompasi bilan o‘rnatamiz. Premium paketda pompa allaqachon bor."},
+        {q:"Foydali minerallar ketib qoladimi?", a:"RO membrana erigan hamma narsani ushlaydi, shuning uchun Premium paketda mineralizator kaltsiy va magniyni qaytaradi."},
+        {q:"Ijarada turaman, ko‘chsam nima bo‘ladi?", a:"Tizimni yechib, yangi uyingizga o‘rnatish mumkin. Bizga qo‘ng‘iroq qilsangiz, yechish va qayta o‘rnatishni o‘zimiz qilamiz."}
+      ]
+    },
+    contact:{
+      eyebrow:"Aloqa",
+      title:"Suvingizni bepul o‘lchab beramiz",
+      sub:"Ism va telefon raqamingizni yozing — xabar Telegram yoki WhatsApp oynasida to‘ldirilgan holda ochiladi.",
+      phoneK:"Telefon", msgK:"Messenjerlar", areaK:"Xizmat hududi", hoursK:"Ish vaqti",
+      area:"Butun Istanbul",
+      hours:"Dushanba–Yakshanba, 09:00–20:00",
+      copy:"Nusxalash", copied:"Nusxalandi"
+    },
+    pick:{
+      title:"Qayerda yozamiz?",
+      sub:"Xabar tanlagan ilovangizda to‘ldirilgan holda ochiladi.",
+      tg:"Telegramda yozish", wa:"WhatsAppda yozish",
+      copied:"Matn nusxalandi — Telegramga qo‘ying.",
+      close:"Bekor qilish"
+    },
+    form:{
+      name:"Ismingiz", namePh:"Masalan: Jahongir",
+      phone:"Telefon raqamingiz", phonePh:"+90 5__ ___ __ __",
+      plan:"Qaysi paket qiziqtiradi?", plan0:"Hali bilmayman — maslahat kerak",
+      note:"Izoh (ixtiyoriy)", notePh:"Masalan: 4 kishilik oila, Kadiköy",
+      sendTg:"Telegramda yuborish", sendWa:"WhatsAppda yuborish",
+      hintIdle:"Xabar matnini biz tayyorlaymiz — siz faqat «yuborish»ni bosasiz.",
+      hintErr:"Iltimos, ism va telefon raqamini to‘ldiring.",
+      hintCopied:"Xabar nusxalandi — Telegram oynasiga qo‘ying va yuboring.",
+      msgIntro:"Assalomu alaykum! Aqua Plus filtri bo‘yicha murojaat:",
+      mName:"Ism", mPhone:"Telefon", mPlan:"Paket", mNote:"Izoh"
+    },
+    footer:{tag:"Aqua Plus — Istanbulda suv tozalash tizimlarini o‘rnatish va servis.", rights:"© 2026 Aqua Plus", admin:"Boshqaruv"},
+    admin:{
+      title:"Boshqaruv paneli", sub:"matnlar va narxlar",
+      gate:"Davom etish uchun kirish kodini kiriting.", gateBtn:"Kirish", wrong:"Kod noto‘g‘ri.",
+      tabSet:"Sozlamalar", search:"Maydon qidirish…",
+      save:"Saqlash", reset:"Tiklash", copy:"JSON nusxalash", publish:"Saytga chiqarish", close:"Yopish",
+      saved:"Saqlandi — shu qurilmada ko‘rinadi. Hammaga ko‘rsatish uchun yonidagi tugmani bosing.",
+      copied:"JSON nusxalandi.",
+      published:"Chiqarildi — endi buni hamma ko‘radi.",
+      download:"Faylni yuklab olish",
+      downloaded:"index.html yuklab olindi — uni saytingizga qayta tashlang (Netlify → Deploys).",
+      picBtn:"Rasmni almashtirish",
+      picSet:"Rasm almashtirildi — «Saqlash»ni bosishni unutmang.",
+      picFail:"Bu fayl o‘qilmadi. Boshqa rasm tanlang.",
+      pubFail:"Chiqarib bo‘lmadi. Qayta urinib ko‘ring.",
+      pubNo:"Bu yerda saytga chiqarish ishlamaydi; o‘zgarishlar shu qurilmada saqlandi.",
+      resetAsk:"Barcha o‘zgarishlar o‘chirilsinmi?",
+      numsBtn:"Raqamlar", listBtn:"Barcha maydonlar", exit:"Chiqish",
+      allBtn:"Bir xil matn",
+      autoBtn:"Avto tarjima",
+      autoOn:"Bir tilda yozganingiz qolgan ikki tilga avtomatik tarjima qilinadi.",
+      autoOff:"Tarjima o‘chiq — yozganingiz faqat tanlangan tilga yoziladi.",
+      trRun:"Tarjima qilinmoqda…",
+      trDone:"Boshqa tillarga tarjima qilindi.",
+      trFail:"Tarjima qilinmadi. Internetni tekshiring yoki boshqa tillarni qo‘lda yozing.",
+      allOn:"Yozganingiz uchala tilga AYNAN ko‘chiriladi — narx va raqamlar uchun. Matn uchun ishlatmang.",
+      allOff:"Yozganingiz faqat tanlangan tilga yoziladi. Boshqa tilni TR / RU / UZ bilan almashtirib tahrirlang.",
+      tip:"O‘zgartirmoqchi bo‘lgan yozuvni bosing. Matn boshqa tillarga o‘zi tarjima bo‘ladi. Bo‘sh qoldirilgan ro‘yxat qatori o‘chiriladi.",
+      fPhone:"Telefon", fBottle:"Bidon narxi", fFilter:"Yillik kartrij", fBefore:"oldin", fAfter:"keyin"
+    }
+  }
+};
+
+/* ============================================================
+   3) MANTIQ
+   ============================================================ */
+(function(){
+  var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+  var lang = 'tr';
+  var editing = false;
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---- sahifaning asl nusxasi (hech narsa chizilmasdan oldin olinadi) ---- */
+  var PRISTINE = (function(){
+    var h = document.documentElement.cloneNode(true);
+    h.removeAttribute('data-theme');
+    h.removeAttribute('lang');
+    return '<!doctype html>' + h.outerHTML;
+  })();
+
+  /* ---- standart qiymatlar + o'zgartirishlar ---- */
+  var ADMIN_CODE = '198244';
+  var allLangs = false;          /* matn aynan nusxalanmaydi — tarjima qilinadi */
+  var autoTr = true;             /* bir tilda yozilgani qolgan ikkitasiga tarjima bo'ladi */
+  var LS_KEY = 'aquaplus.site';
+  var DEF = JSON.parse(JSON.stringify({contact:CONTACT, numbers:NUMBERS, pics:PICS, cloud:CLOUD, i18n:I18N}));
+  var SITE, BAKED = {}, LOCAL = {}, REMOTE = {};
+
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+  function merge(base, over){
+    if (!over || typeof over !== 'object') return base;
+    Object.keys(over).forEach(function(k){
+      var v = over[k], b = base[k];
+      if (v && typeof v === 'object' && !Array.isArray(v) && b && typeof b === 'object' && !Array.isArray(b)) merge(b, v);
+      else base[k] = v;
+    });
+    return base;
+  }
+  try { BAKED = JSON.parse($('site-overrides').textContent || '{}') || {}; } catch (e) { BAKED = {}; }
+  try { LOCAL = JSON.parse(localStorage.getItem(LS_KEY) || '{}') || {}; } catch (e) { LOCAL = {}; }
+
+  function rebuild(){
+    SITE = merge(merge(merge(clone(DEF), BAKED), REMOTE), LOCAL);
+    CONTACT = SITE.contact; NUMBERS = SITE.numbers; PICS = SITE.pics;
+    CLOUD = SITE.cloud; I18N = SITE.i18n;
+  }
+  rebuild();
+
+  function dig(obj, path){
+    var parts = path.split('.'), cur = obj;
+    for (var i = 0; i < parts.length; i++){
+      if (cur == null) return null;
+      cur = cur[parts[i]];
+    }
+    return cur;
+  }
+
+  function money(n){
+    var d = I18N[lang];
+    try { return new Intl.NumberFormat(d.locale, {maximumFractionDigits:0}).format(n) + ' ' + d.cur; }
+    catch (e) { return String(Math.round(n)) + ' ' + d.cur; }
+  }
+
+  function waLink(text){
+    return 'https://wa.me/' + CONTACT.whatsapp + (text ? '?text=' + encodeURIComponent(text) : '');
+  }
+  function tgLink(){ return 'https://t.me/' + CONTACT.telegram; }
+
+  function planMessage(n){
+    var d = I18N[lang], p = d.plans[n];
+    return d.form.msgIntro + '\n' + d.form.mPlan + ': ' + p.name + ' — ' + p.price + ' ' + d.cur;
+  }
+
+  function formMessage(){
+    var d = I18N[lang];
+    if (!$('f-name')) return { text: d.form.msgIntro, ok: true };
+    var name = $('f-name').value.trim(), phone = $('f-phone').value.trim();
+    var sel = $('f-plan'), note = $('f-note').value.trim();
+    var lines = [d.form.msgIntro];
+    if (name)  lines.push(d.form.mName + ': ' + name);
+    if (phone) lines.push(d.form.mPhone + ': ' + phone);
+    lines.push(d.form.mPlan + ': ' + sel.options[sel.selectedIndex].textContent);
+    if (note)  lines.push(d.form.mNote + ': ' + note);
+    return { text: lines.join('\n'), ok: !!(name && phone) };
+  }
+
+  function renderFeats(){
+    var d = I18N[lang];
+    [1,2].forEach(function(n){
+      var base = 'i18n.' + lang + '.plans.' + n + '.f';
+      var html = d.plans[n].f.map(function(f, i){
+        return '<li>' + CHECK + '<span data-ep="' + base + '.' + i + '">' + f + '</span></li>';
+      }).join('');
+      if (editing) html += '<li class="addrow"><button type="button" class="edadd" data-add="' + base + '">+</button></li>';
+      document.querySelector('[data-feats="' + n + '"]').innerHTML = html;
+    });
+  }
+
+  function renderFaq(){
+    var base = 'i18n.' + lang + '.faq.items';
+    var html = I18N[lang].faq.items.map(function(it, i){
+      return '<details' + (editing ? ' open' : '') + '>' +
+             '<summary data-ep="' + base + '.' + i + '.q">' + it.q + '</summary>' +
+             '<div class="ans" data-ep="' + base + '.' + i + '.a">' + it.a + '</div></details>';
+    }).join('');
+    if (editing) html += '<div class="addrow addrow-faq"><button type="button" class="edadd" data-add="' + base + '">+</button></div>';
+    $('faqList').innerHTML = html;
+  }
+
+  function syncNumbers(){
+    var before = Number(NUMBERS.tdsBefore) || 0, after = Number(NUMBERS.tdsAfter) || 0;
+    var top = Math.max(100, Math.ceil(Math.max(before, after) / 100) * 100);
+    var ct = $('chipTds');
+    if (ct) ct.innerHTML = after + '<span>ppm</span>';
+    $('tdsBefore').textContent = before + ' ppm';
+    $('tdsAfter').textContent  = after + ' ppm';
+    $('barBefore').style.width = Math.min(100, Math.round(100 * before / top)) + '%';
+    $('barAfter').style.width  = Math.max(2, Math.min(100, Math.round(100 * after / top))) + '%';
+    $('axMid').textContent = String(top / 2);
+    $('axMax').textContent = top + ' ppm';
+    renderSavings();
+  }
+
+  function renderSavings(){
+    var r = $('bottleRange'), n = parseInt(r.value, 10);
+    var shop = n * 12 * NUMBERS.bottlePrice;
+    var filt = NUMBERS.filterYear;
+    var diff = shop - filt;
+    var max = Math.max(shop, filt) || 1;
+
+    $('bottleCount').textContent = n;
+    $('shopYear').textContent = money(shop);
+    $('filtYear').textContent = money(filt);
+    $('saveYear').textContent = money(diff > 0 ? diff : 0);
+    $('shopBar').style.width = Math.round(100 * shop / max) + '%';
+    $('filtBar').style.width = Math.max(4, Math.round(100 * filt / max)) + '%';
+    $('bottlePrice').textContent = '1 × 19 L = ' + money(NUMBERS.bottlePrice);
+    r.style.setProperty('--pct', Math.round(100 * (n - r.min) / (r.max - r.min)) + '%');
+  }
+
+  /* o'rnatish bo'limidagi rasmlar */
+  function applyPics(){
+    document.querySelectorAll('[data-pic]').forEach(function(img){
+      var v = SITE.pics && SITE.pics[img.getAttribute('data-pic')];
+      if (v && img.getAttribute('src') !== v) img.setAttribute('src', v);
+    });
+  }
+
+  function pickPhoto(key){
+    var d = I18N[lang].admin;
+    var inp = document.createElement('input');
+    inp.type = 'file';
+    inp.accept = 'image/*';
+    inp.style.position = 'fixed';
+    inp.style.left = '-9999px';
+    document.body.appendChild(inp);
+    inp.addEventListener('change', function(){
+      var f = inp.files && inp.files[0];
+      if (!f){ inp.remove(); return; }
+      var fr = new FileReader();
+      fr.onload = function(){
+        var im = new Image();
+        im.onload = function(){
+          var max = 1280;
+          var s = Math.min(1, max / Math.max(im.width, im.height));
+          var cw = Math.max(1, Math.round(im.width * s));
+          var ch = Math.max(1, Math.round(im.height * s));
+          var c = document.createElement('canvas');
+          c.width = cw; c.height = ch;
+          c.getContext('2d').drawImage(im, 0, 0, cw, ch);
+          var url;
+          try { url = c.toDataURL('image/jpeg', 0.82); } catch (e) { url = fr.result; }
+          SITE.pics[key] = url;
+          PICS = SITE.pics;
+          applyPics();
+          amsg(d.picSet, 'ok'); barMsg(d.picSet, 'ok');
+          inp.remove();
+        };
+        im.onerror = function(){ amsg(d.picFail, 'err'); barMsg(d.picFail, 'err'); inp.remove(); };
+        im.src = fr.result;
+      };
+      fr.onerror = function(){ amsg(d.picFail, 'err'); barMsg(d.picFail, 'err'); inp.remove(); };
+      fr.readAsDataURL(f);
+    });
+    inp.click();
+  }
+
+  document.querySelectorAll('[data-picedit]').forEach(function(b){
+    b.addEventListener('click', function(e){
+      e.preventDefault();
+      pickPhoto(b.getAttribute('data-picedit'));
+    });
+  });
+
+  function refreshLinks(){
+    if (!$('sendWa')) return;
+    var m = formMessage();
+    $('sendWa').href = waLink(m.text);
+    $('sendTg').href = tgLink();
+    $('sendWa').setAttribute('aria-disabled', m.ok ? 'false' : 'true');
+    $('sendTg').setAttribute('aria-disabled', m.ok ? 'false' : 'true');
+  }
+
+  function apply(l, remember){
+    lang = l;
+    var d = I18N[l];
+    document.documentElement.lang = l;
+
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var v = dig(d, el.getAttribute('data-i18n'));
+      if (typeof v === 'string') el.innerHTML = v;
+    });
+    document.querySelectorAll('[data-i18n-attr]').forEach(function(el){
+      el.getAttribute('data-i18n-attr').split('|').forEach(function(pair){
+        var bits = pair.split(':'), v = dig(d, bits[1]);
+        if (typeof v === 'string') el.setAttribute(bits[0], v);
+      });
+    });
+
+    renderFeats();
+    renderFaq();
+    syncNumbers();
+    applyPics();
+
+    if ($('phoneText')){
+      $('phoneText').textContent = CONTACT.phone;
+      $('areaText').textContent  = d.contact.area;
+      $('hoursText').textContent = d.contact.hours;
+      $('phoneText').setAttribute('data-ep', 'contact.phone');
+      $('areaText').setAttribute('data-ep', 'i18n.' + l + '.contact.area');
+      $('hoursText').setAttribute('data-ep', 'i18n.' + l + '.contact.hours');
+    }
+    $('tdsBefore').setAttribute('data-ep', 'numbers.tdsBefore');
+    $('tdsAfter').setAttribute('data-ep', 'numbers.tdsAfter');
+
+    $('heroTg').href = tgLink();
+    $('heroWa').href = waLink(d.form.msgIntro);
+    if ($('ftTg')) $('ftTg').href = tgLink();
+    if ($('ftWa')) $('ftWa').href = waLink(d.form.msgIntro);
+    if ($('chipTg')) $('chipTg').href = tgLink();
+    if ($('chipWa')) $('chipWa').href = waLink(d.form.msgIntro);
+    /* paket tugmalari havola emas — bosilganda tanlash oynasi ochiladi */
+
+    document.querySelectorAll('.seg button').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.dataset.lang === l));
+    });
+
+    if ($('formHint')){
+      $('formHint').className = 'hint';
+      $('formHint').textContent = d.form.hintIdle;
+    }
+    refreshLinks();
+    if (editing) markEditable(true);
+
+    /* faqat foydalanuvchi o'zi tanlaganda eslab qolamiz —
+       aks holda har safar qurilma tili bo'yicha aniqlanadi */
+    if (remember) { try { localStorage.setItem('aquaplus.lang', l); } catch (e) {} }
+  }
+
+  document.querySelectorAll('.seg button').forEach(function(b){
+    b.addEventListener('click', function(){ apply(b.dataset.lang, true); });
+  });
+
+  $('bottleRange').addEventListener('input', renderSavings);
+
+  function hint(kind){
+    var d = I18N[lang], el = $('formHint');
+    if (!el) return;
+    el.className = 'hint ' + (kind === 'err' ? 'err' : kind === 'ok' ? 'ok' : '');
+    el.textContent = kind === 'err' ? d.form.hintErr : kind === 'ok' ? d.form.hintCopied : d.form.hintIdle;
+  }
+
+  if ($('leadForm')){
+    $('leadForm').addEventListener('submit', function(e){ e.preventDefault(); });
+    ['f-name','f-phone','f-plan','f-note'].forEach(function(id){
+      if (!$(id)) return;
+      $(id).addEventListener('input', refreshLinks);
+      $(id).addEventListener('change', refreshLinks);
+    });
+
+    $('sendWa').addEventListener('click', function(e){
+      var m = formMessage();
+      if (!m.ok){ e.preventDefault(); hint('err'); $('f-name').focus(); return; }
+      this.href = waLink(m.text);
+    });
+
+    $('sendTg').addEventListener('click', function(e){
+      var m = formMessage();
+      if (!m.ok){ e.preventDefault(); hint('err'); $('f-name').focus(); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(m.text).then(function(){ hint('ok'); }, function(){});
+      }
+    });
+  }
+
+  /* paket tugmasi: Telegram yoki WhatsApp tanlash */
+  var pickPlan = '2';
+  function closePick(){
+    $('pickBack').hidden = true;
+    document.body.style.overflow = '';
+  }
+  function openPick(n){
+    pickPlan = n;
+    $('pickTg').href = tgLink();
+    $('pickWa').href = waLink(planMessage(n));
+    $('pickHint').textContent = '';
+    $('pickBack').hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  document.querySelectorAll('.plan-cta').forEach(function(a){
+    a.addEventListener('click', function(e){
+      if (editing) return;
+      e.preventDefault();
+      openPick(a.dataset.plan);
+    });
+  });
+  $('pickClose').addEventListener('click', closePick);
+  $('pickBack').addEventListener('click', function(e){ if (e.target === this) closePick(); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !$('pickBack').hidden) closePick();
+  });
+  $('pickWa').addEventListener('click', function(){ setTimeout(closePick, 500); });
+  $('pickTg').addEventListener('click', function(){
+    var txt = planMessage(pickPlan);
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){
+        $('pickHint').textContent = I18N[lang].pick.copied;
+      }, function(){});
+    }
+    setTimeout(closePick, 1400);
+  });
+
+  if ($('copyPhone')){
+    $('copyPhone').addEventListener('click', function(){
+      var btn = this, d = I18N[lang];
+      function done(){
+        btn.textContent = d.contact.copied;
+        setTimeout(function(){ btn.textContent = I18N[lang].contact.copy; }, 1800);
+      }
+      function select(){
+        var el = $('phoneText'), r = document.createRange();
+        r.selectNodeContents(el);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(CONTACT.phone).then(done, select);
+      } else { select(); }
+    });
+  }
+
+  /* til: avval saqlangan tanlov, bo'lmasa qurilma/brauzer tili */
+  function detectLang(){
+    var list = [];
+    try {
+      if (navigator.languages && navigator.languages.length) list = [].slice.call(navigator.languages);
+      if (navigator.language) list.push(navigator.language);
+      if (navigator.userLanguage) list.push(navigator.userLanguage);
+    } catch (e) {}
+    var MAP = {
+      uz:'uz', tr:'tr', az:'tr', tk:'tr',
+      ru:'ru', kk:'ru', ky:'ru', tg:'ru', be:'ru', uk:'ru', hy:'ru', ka:'ru', mo:'ru'
+    };
+    for (var i = 0; i < list.length; i++){
+      var code = String(list[i] || '').toLowerCase();
+      if (code.indexOf('uz') === 0) return 'uz';
+      var two = code.slice(0, 2);
+      if (MAP[two] && I18N[MAP[two]]) return MAP[two];
+    }
+    return 'tr';
+  }
+
+  var start = 'tr';
+  try {
+    var saved = localStorage.getItem('aquaplus.lang');
+    if (saved && I18N[saved]) start = saved;
+    else start = detectLang();
+  } catch (e) { start = detectLang(); }
+  apply(start);
+  /* bulut bazadan oxirgi holatni olamiz (ulangan bo'lsa) */
+  cloudLoad();
+
+  /* ============================================================
+     ADMIN PANEL
+     ============================================================ */
+  var GROUPS = {
+    contact:'Aloqa', numbers:'Hisob raqamlari', cloud:'Bulut baza', cur:'Valyuta', nav:'Menyu',
+    hero:'Bosh ekran', stats:'Raqamlar', problem:'Nega filtr', tds:'TDS',
+    save:'Hisob bo‘limi', how:'5 bosqich', prices:'Narxlar sarlavhasi', plans:'Paketlar',
+    faq:'Savollar', pick:'Tanlash oynasi', form:'Forma', footer:'Pastki qism',
+    admin:'Panel matnlari', locale:'Format'
+  };
+  var adminEl = null, adminTab = 'set', resetArmed = false;
+
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function attr(s){ return esc(s).replace(/"/g,'&quot;'); }
+
+  function walk(obj, base, out){
+    Object.keys(obj).forEach(function(k){
+      var v = obj[k], p = base ? base + '.' + k : k;
+      if (typeof v === 'string') out.push({p:p, t:'text', v:v});
+      else if (typeof v === 'number') out.push({p:p, t:'num', v:v});
+      else if (Array.isArray(v)){
+        var allStr = v.every(function(x){ return typeof x === 'string'; });
+        if (allStr) out.push({p:p, t:'list', v:v});
+        else v.forEach(function(x, i){ walk(x, p + '.' + i, out); });
+      }
+      else if (v && typeof v === 'object') walk(v, p, out);
+    });
+  }
+  function setPath(o, p, val){
+    var ks = p.split('.'), cur = o;
+    for (var i = 0; i < ks.length - 1; i++) cur = cur[ks[i]];
+    cur[ks[ks.length - 1]] = val;
+  }
+  function getPath(o, p){
+    return p.split('.').reduce(function(a, k){ return a == null ? a : a[k]; }, o);
+  }
+
+  /* bir yo'lni uchala tilga tarqatish (locale bundan mustasno) */
+  function langPaths(p){
+    var m = p.match(/^i18n\.(tr|ru|uz)\.(.+)$/);
+    if (!m || !allLangs || m[2] === 'locale') return [p];
+    return ['tr','ru','uz'].map(function(l){ return 'i18n.' + l + '.' + m[2]; });
+  }
+  function setI18nPath(p, val){
+    langPaths(p).forEach(function(t){
+      if (getPath(SITE, t) !== undefined) setPath(SITE, t, val);
+    });
+    queueTranslate(p, val);
+  }
+
+  /* ---------- avtomatik tarjima ---------- */
+  var trQueue = [], trBusy = false, trWaiters = [], trErr = false;
+
+  function unesc(s){
+    var t = document.createElement('textarea');
+    t.innerHTML = s;
+    return t.value;
+  }
+  function hasLetters(s){ return /[A-Za-zÀ-ÿА-Яа-яĞğÜüŞşÖöÇçİı]/.test(String(s)); }
+
+  function translateText(text, from, to){
+    text = String(text);
+    if (!text.trim() || !hasLetters(text)) return Promise.resolve(text);
+    var g = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=' +
+            from + '&tl=' + to + '&dt=t&q=' + encodeURIComponent(text);
+    return fetch(g).then(function(r){ if (!r.ok) throw 0; return r.json(); })
+      .then(function(j){
+        var out = '';
+        (j[0] || []).forEach(function(s){ if (s && s[0]) out += s[0]; });
+        if (!out.trim()) throw 0;
+        return out;
+      })
+      .catch(function(){
+        var m = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text) +
+                '&langpair=' + from + '|' + to;
+        return fetch(m).then(function(r){ return r.json(); }).then(function(j){
+          var t = j && j.responseData && j.responseData.translatedText;
+          if (!t || /MYMEMORY WARNING|QUOTA/i.test(t)) throw 0;
+          return unesc(t);
+        });
+      });
+  }
+
+  function queueTranslate(p, val){
+    if (!autoTr || typeof val !== 'string') return;
+    var m = p.match(/^i18n\.(tr|ru|uz)\.(.+)$/);
+    if (!m || m[2] === 'locale' || m[2] === 'cur') return;
+    if (!hasLetters(val)) {                      /* raqam/narx — aynan ko'chiriladi */
+      ['tr','ru','uz'].forEach(function(L){
+        if (L === m[1]) return;
+        var t = 'i18n.' + L + '.' + m[2];
+        if (getPath(SITE, t) !== undefined) setPath(SITE, t, val);
+      });
+      return;
+    }
+    ['tr','ru','uz'].forEach(function(L){
+      if (L === m[1]) return;
+      var t = 'i18n.' + L + '.' + m[2];
+      if (getPath(SITE, t) === undefined) return;
+      trQueue = trQueue.filter(function(j){ return j.path !== t; });
+      trQueue.push({ from: m[1], to: L, path: t, value: val });
+    });
+    runTrQueue();
+  }
+
+  function trMsg(key, kind){
+    var d = I18N[lang].admin;
+    amsg(d[key], kind); barMsg(d[key], kind);
+  }
+
+  function runTrQueue(){
+    if (trBusy) return;
+    var job = trQueue.shift();
+    if (!job){
+      var ws = trWaiters; trWaiters = [];
+      if (ws.length || !trErr) { /* xabar faqat ish bo'lganda */ }
+      ws.forEach(function(f){ f(); });
+      return;
+    }
+    trBusy = true;
+    trMsg('trRun', '');
+    translateText(job.value, job.from, job.to)
+      .then(function(t){ if (getPath(SITE, job.path) !== undefined) setPath(SITE, job.path, t); })
+      .catch(function(){ trErr = true; })
+      .then(function(){
+        trBusy = false;
+        if (trQueue.length) { runTrQueue(); return; }
+        if (trErr){ trErr = false; trMsg('trFail', 'err'); }
+        else trMsg('trDone', 'ok');
+        if ($('adminFields')) renderFields();
+        var ws = trWaiters; trWaiters = [];
+        ws.forEach(function(f){ f(); });
+      });
+  }
+
+  /* tarjimalar tugaguncha kutadi */
+  function whenTranslated(fn){
+    if (!trBusy && !trQueue.length){ fn(); return; }
+    trWaiters.push(fn);
+    trMsg('trRun', '');
+  }
+  /* ro'yxat qatori qo'shilsa/o'chirilsa — uchala tilda bir xil bo'lishi shart */
+  function structPaths(p){
+    var m = p.match(/^i18n\.(tr|ru|uz)\.(.+)$/);
+    if (!m) return [p];
+    return ['tr','ru','uz'].map(function(l){ return 'i18n.' + l + '.' + m[2]; });
+  }
+  function delAt(arrPath, i){
+    structPaths(arrPath).forEach(function(t){
+      var a = getPath(SITE, t);
+      if (Array.isArray(a) && i < a.length) a.splice(i, 1);
+    });
+  }
+  function addTo(arrPath, item){
+    structPaths(arrPath).forEach(function(t){
+      var a = getPath(SITE, t);
+      if (Array.isArray(a)) a.push(clone(item));
+    });
+  }
+  function fullSnapshot(){ return {contact:SITE.contact, numbers:SITE.numbers, pics:SITE.pics, cloud:SITE.cloud, i18n:SITE.i18n}; }
+  function diff(base, cur){
+    var out = {};
+    Object.keys(cur).forEach(function(k){
+      var a = base ? base[k] : undefined, b = cur[k];
+      if (b && typeof b === 'object' && !Array.isArray(b) && a && typeof a === 'object' && !Array.isArray(a)){
+        var sub = diff(a, b);
+        if (Object.keys(sub).length) out[k] = sub;
+      } else if (JSON.stringify(a) !== JSON.stringify(b)) {
+        out[k] = b;
+      }
+    });
+    return out;
+  }
+  /* faqat standart qiymatdan farq qiladigan joylar saqlanadi */
+  function snapshot(){ return diff(DEF, fullSnapshot()); }
+  function amsg(text, kind){
+    var el = $('adminMsg');
+    if (!el) return;
+    el.className = 'admin-msg' + (kind ? ' ' + kind : '');
+    el.textContent = text;
+  }
+
+  function renderTabs(){
+    var d = I18N[lang].admin;
+    $('adminTabs').innerHTML =
+      '<button type="button" data-tab="set">' + esc(d.tabSet) + '</button>' +
+      '<button type="button" data-tab="tr">TR</button>' +
+      '<button type="button" data-tab="ru">RU</button>' +
+      '<button type="button" data-tab="uz">UZ</button>';
+    $('adminTabs').querySelectorAll('button').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.dataset.tab === adminTab));
+      b.addEventListener('click', function(){ adminTab = b.dataset.tab; renderTabs(); renderFields(); });
+    });
+  }
+
+  function renderFields(){
+    var items = [];
+    if (adminTab === 'set'){
+      walk(SITE.contact, 'contact', items);
+      walk(SITE.numbers, 'numbers', items);
+      walk(SITE.cloud, 'cloud', items);
+    } else {
+      walk(SITE.i18n[adminTab], 'i18n.' + adminTab, items);
+    }
+    var groups = {}, order = [];
+    items.forEach(function(it){
+      var parts = it.p.split('.');
+      var g = adminTab === 'set' ? parts[0] : (parts[2] || parts[1]);
+      if (!groups[g]) { groups[g] = []; order.push(g); }
+      groups[g].push(it);
+    });
+    $('adminFields').innerHTML = order.map(function(g){
+      return '<div class="agroup"><h4>' + esc(GROUPS[g] || g) + '</h4>' +
+        groups[g].map(function(it){
+          var val = it.t === 'list' ? it.v.join('\n') : String(it.v);
+          var name = it.p.split('.').pop();
+          var ctl = (it.t === 'list' || val.length > 70)
+            ? '<textarea data-p="' + attr(it.p) + '" data-t="' + it.t + '">' + esc(val) + '</textarea>'
+            : '<input type="text" data-p="' + attr(it.p) + '" data-t="' + it.t + '" value="' + attr(val) + '">';
+          return '<div class="afield" data-key="' + attr(it.p + ' ' + val) + '">' +
+                 '<label><b>' + esc(name) + '</b><span class="path">' + esc(it.p) + '</span></label>' + ctl + '</div>';
+        }).join('') + '</div>';
+    }).join('');
+    filterFields();
+  }
+
+  function filterFields(){
+    var q = ($('adminSearch').value || '').trim().toLowerCase();
+    $('adminFields').querySelectorAll('.agroup').forEach(function(g){
+      var any = false;
+      g.querySelectorAll('.afield').forEach(function(f){
+        var hit = !q || (f.dataset.key || '').toLowerCase().indexOf(q) > -1;
+        f.hidden = !hit;
+        if (hit) any = true;
+      });
+      g.hidden = !any;
+    });
+  }
+
+  function collect(){
+    if (!$('adminFields')) return;
+    $('adminFields').querySelectorAll('[data-p]').forEach(function(el){
+      var p = el.dataset.p, t = el.dataset.t, v = el.value;
+      if (t === 'list') v = v.split('\n').map(function(s){ return s.trim(); }).filter(Boolean);
+      else if (t === 'num'){ var n = parseFloat(String(v).replace(',', '.')); v = isNaN(n) ? 0 : n; }
+      setI18nPath(p, v);
+    });
+  }
+
+  function saveLocal(){
+    commitAll();
+    collect();
+    whenTranslated(saveLocal2);
+  }
+  function saveLocal2(){
+    LOCAL = clone(snapshot());
+    try { localStorage.setItem(LS_KEY, JSON.stringify(LOCAL)); } catch (e) {}
+    rebuild();
+    apply(lang);
+    if ($('adminFields')){ renderTabs(); renderFields(); }
+    amsg(I18N[lang].admin.saved, 'ok');
+    barMsg(I18N[lang].admin.saved, 'ok');
+  }
+
+  function getSource(){
+    return fetch('index.html', {cache:'no-store'})
+      .then(function(r){ if (!r.ok) throw 0; return r.text(); })
+      .then(function(t){ if (t.indexOf('id="site-overrides"') === -1) throw 0; return t; })
+      .catch(function(){ return PRISTINE; });
+  }
+
+  /* claude.ai artifactida — to'g'ridan-to'g'ri chiqarish;
+     o'z saytida (Netlify va h.k.) — tayyor index.html ni yuklab beradi */
+  function CAN_PUB(){ return !!(window.claude && typeof window.claude.use === 'function'); }
+
+  function bakedSource(){
+    return getSource().then(function(src){
+      var json = JSON.stringify(snapshot()).replace(/<\//g, '<\\/');
+      var re = /(<script id="site-overrides" type="application\/json">)[\s\S]*?(<\/script>)/;
+      if (!re.test(src)) throw 0;
+      return src.replace(re, function(m, a, b){ return a + json + b; });
+    });
+  }
+
+  function downloadSite(){
+    commitAll();
+    collect();
+    whenTranslated(downloadSite2);
+  }
+  function downloadSite2(){
+    var d = I18N[lang].admin;
+    amsg('…'); barMsg('…');
+    bakedSource().then(function(out){
+      var blob = new Blob([out], { type: 'text/html;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 2000);
+      amsg(d.downloaded, 'ok'); barMsg(d.downloaded, 'ok');
+    }).catch(function(){ amsg(d.pubFail, 'err'); barMsg(d.pubFail, 'err'); });
+  }
+
+  /* ---- bulut baza: o'zgarish hamma uchun ---- */
+  function cloudUrl(){
+    var u = CLOUD && CLOUD.url ? String(CLOUD.url).trim() : '';
+    if (!u || u.indexOf('http') !== 0) return null;
+    return u.replace(/\/+$/, '') + '/' + (CLOUD.node || 'site') + '.json';
+  }
+
+  function cloudLoad(){
+    var u = cloudUrl();
+    if (!u) return;
+    fetch(u + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){
+        if (!j || !j.data || typeof j.data !== 'object') return;
+        if (editing) return;              /* tahrir paytida ustiga yozmaymiz */
+        REMOTE = j.data;
+        try { localStorage.removeItem(LS_KEY); } catch (e) {}
+        LOCAL = {};
+        rebuild();
+        apply(lang);
+      })
+      .catch(function(){});
+  }
+
+  function cloudPublish(){
+    commitAll();
+    collect();
+    whenTranslated(cloudPublish2);
+  }
+  function cloudPublish2(){
+    var d = I18N[lang].admin, u = cloudUrl();
+    amsg('…'); barMsg('…');
+    var data = snapshot();
+    fetch(u, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ pin: (CLOUD.pin || ''), at: Date.now(), data: data })
+    }).then(function(r){
+      if (!r.ok) throw 0;
+      REMOTE = clone(data);
+      LOCAL = {};
+      try { localStorage.removeItem(LS_KEY); } catch (e) {}
+      rebuild();
+      apply(lang);
+      if ($('adminFields')){ renderTabs(); renderFields(); }
+      amsg(d.published, 'ok'); barMsg(d.published, 'ok');
+    }).catch(function(){
+      amsg(d.pubFail, 'err'); barMsg(d.pubFail, 'err');
+    });
+  }
+
+  function doPublish(){
+    var d = I18N[lang].admin;
+    if (cloudUrl()){ cloudPublish(); return; }
+    if (!CAN_PUB()){ downloadSite(); return; }
+    commitAll();
+    collect();
+    whenTranslated(doPublish2);
+  }
+  function doPublish2(){
+    var d = I18N[lang].admin;
+    amsg('…'); barMsg('…');
+    window.claude.use('artifact').then(function(art){
+      if (!art){ amsg(d.pubNo, 'err'); barMsg(d.pubNo, 'err'); return null; }
+      return getSource().then(function(src){
+        var json = JSON.stringify(snapshot()).replace(/<\//g, '<\\/');
+        var re = /(<script id="site-overrides" type="application\/json">)[\s\S]*?(<\/script>)/;
+        if (!re.test(src)) throw 0;
+        var out = src.replace(re, function(m, a, b){ return a + json + b; });
+        return art.publish(out).then(function(){
+          try { localStorage.removeItem(LS_KEY); } catch (e) {}
+          amsg(d.published, 'ok'); barMsg(d.published, 'ok');
+        });
+      });
+    }).catch(function(){ amsg(d.pubFail, 'err'); barMsg(d.pubFail, 'err'); });
+  }
+
+  function closeAdmin(){
+    if (adminEl){ adminEl.remove(); adminEl = null; }
+    document.removeEventListener('keydown', onAdminKey);
+  }
+  function onAdminKey(e){ if (e.key === 'Escape') closeAdmin(); }
+
+  function openAdmin(skipGate){
+    if (adminEl) return;
+    var d = I18N[lang].admin;
+    adminEl = document.createElement('div');
+    adminEl.className = 'admin-back';
+    adminEl.innerHTML =
+      '<div class="admin" role="dialog" aria-modal="true" aria-label="' + attr(d.title) + '">' +
+        '<div class="admin-head">' +
+          '<h3>' + esc(d.title) + '</h3><span class="sub">' + esc(d.sub) + '</span>' +
+          '<button type="button" class="admin-x" id="adminClose" aria-label="' + attr(d.close) + '">&times;</button>' +
+        '</div>' +
+        '<div class="admin-gate" id="adminGate">' +
+          '<p>' + esc(d.gate) + '</p>' +
+          '<input type="password" inputmode="numeric" id="adminCode" autocomplete="off">' +
+          '<button type="button" class="btn btn-primary" id="adminGo">' + esc(d.gateBtn) + '</button>' +
+          '<p class="admin-msg" id="gateMsg"></p>' +
+        '</div>' +
+        '<div class="admin-tabs" id="adminTabs" hidden></div>' +
+        '<div class="admin-search" id="adminSearchWrap" hidden>' +
+          '<input type="text" id="adminSearch" placeholder="' + attr(d.search) + '">' +
+        '</div>' +
+        '<div class="admin-body" id="adminFields" hidden></div>' +
+        '<div class="admin-foot" id="adminFoot" hidden>' +
+          '<button type="button" class="btn btn-primary" id="adminSave">' + esc(d.save) + '</button>' +
+          ((cloudUrl() || CAN_PUB())
+            ? '<button type="button" class="btn btn-ghost" id="adminPublish">' + esc(d.publish) + '</button>'
+            : '') +
+          '<button type="button" class="btn btn-ghost" id="adminDownload">' + esc(d.download) + '</button>' +
+          '<button type="button" class="btn btn-ghost" id="adminCopy">' + esc(d.copy) + '</button>' +
+          '<button type="button" class="btn btn-ghost" id="adminReset">' + esc(d.reset) + '</button>' +
+          '<p class="admin-msg" id="adminMsg"></p>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(adminEl);
+    document.addEventListener('keydown', onAdminKey);
+
+    adminEl.addEventListener('click', function(e){ if (e.target === adminEl) closeAdmin(); });
+    $('adminClose').addEventListener('click', closeAdmin);
+
+    function reveal(){
+      $('adminGate').hidden = true;
+      ['adminTabs','adminSearchWrap','adminFields','adminFoot'].forEach(function(id){ $(id).hidden = false; });
+      renderTabs(); renderFields();
+      $('adminSearch').addEventListener('input', filterFields);
+      $('adminSave').addEventListener('click', saveLocal);
+      if ($('adminPublish')) $('adminPublish').addEventListener('click', doPublish);
+      $('adminDownload').addEventListener('click', downloadSite);
+      $('adminCopy').addEventListener('click', function(){
+        commitAll();
+        collect();
+        var txt = JSON.stringify(fullSnapshot(), null, 2);
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(txt).then(function(){ amsg(I18N[lang].admin.copied, 'ok'); }, function(){});
+        }
+      });
+      $('adminReset').addEventListener('click', function(){
+        var b = this;
+        if (!resetArmed){
+          resetArmed = true;
+          b.textContent = I18N[lang].admin.resetAsk;
+          setTimeout(function(){ resetArmed = false; b.textContent = I18N[lang].admin.reset; }, 4000);
+          return;
+        }
+        resetArmed = false;
+        b.textContent = I18N[lang].admin.reset;
+        LOCAL = {};
+        try { localStorage.removeItem(LS_KEY); } catch (e) {}
+        rebuild(); apply(lang); renderTabs(); renderFields();
+        amsg('✓', 'ok');
+      });
+      amsg('');
+    }
+    function unlock(){
+      if ($('adminCode').value.trim() !== ADMIN_CODE){
+        $('gateMsg').className = 'admin-msg err';
+        $('gateMsg').textContent = d.wrong;
+        return;
+      }
+      closeAdmin();
+      enterEdit();
+    }
+    if (skipGate){ reveal(); }
+    else {
+      $('adminGo').addEventListener('click', unlock);
+      $('adminCode').addEventListener('keydown', function(e){ if (e.key === 'Enter') unlock(); });
+      $('adminCode').focus();
+    }
+  }
+
+  /* ============================================================
+     SAHIFA USTIDA TAHRIRLASH
+     ============================================================ */
+  var edBar = null, edPop = null;
+
+  function pathOf(el){
+    var p = el.getAttribute('data-ep');
+    if (p) return p;
+    var k = el.getAttribute('data-i18n');
+    if (!k || el.id === 'adminOpen' || el.classList.contains('picedit')) return null;
+    return 'i18n.' + lang + '.' + k;
+  }
+
+  function markEditable(on){
+    document.body.classList.toggle('editing', on);
+    document.querySelectorAll('[data-i18n],[data-ep]').forEach(function(el){
+      if (on && pathOf(el)){
+        el.setAttribute('contenteditable', 'true');
+        el.setAttribute('spellcheck', 'false');
+      } else {
+        el.removeAttribute('contenteditable');
+        el.removeAttribute('spellcheck');
+      }
+    });
+  }
+
+  function commitEl(el, defer){
+    var p = pathOf(el);
+    if (!p) return null;
+    /* textContent — CSS'dagi text-transform ta'sir qilmasligi uchun */
+    var txt = (el.textContent || '').replace(/ /g, ' ').replace(/\s+/g, ' ').trim();
+    var cur = getPath(SITE, p);
+
+    if (typeof cur === 'number'){
+      var n = parseFloat(txt.replace(/[^\d.,-]/g, '').replace(',', '.'));
+      if (!isNaN(n) && n !== cur) setPath(SITE, p, n);
+      syncNumbers();
+      return null;
+    }
+    if (txt === String(cur)) return null;
+
+    if (txt === ''){
+      var mq = p.match(/^(.*\.faq\.items)\.(\d+)\.q$/);
+      if (mq){
+        var dq = {arr:mq[1], i:parseInt(mq[2], 10)};
+        if (defer) return dq;
+        delAt(dq.arr, dq.i);
+        renderFaq(); markEditable(true); return null;
+      }
+      var mf = p.match(/^(.*)\.(\d+)$/);
+      if (mf && Array.isArray(getPath(SITE, mf[1]))){
+        var df = {arr:mf[1], i:parseInt(mf[2], 10)};
+        if (defer) return df;
+        delAt(df.arr, df.i);
+        renderFeats(); markEditable(true); return null;
+      }
+    }
+    setI18nPath(p, txt);
+    return null;
+  }
+
+  /* yozib bo'lib boshqa joyga bosilsa — darrov saqlanadi va tarjima qilinadi */
+  document.addEventListener('focusout', function(e){
+    if (!editing) return;
+    var el = e.target;
+    if (!el || !el.getAttribute || el.getAttribute('contenteditable') !== 'true') return;
+    if ((el.textContent || '').trim() === '') return;   /* o'chirish faqat "Saqlash"da */
+    commitEl(el, false);
+  }, true);
+
+  function commitAll(){
+    var dels = [];
+    document.querySelectorAll('[contenteditable="true"]').forEach(function(el){
+      var d = commitEl(el, true);
+      if (d) dels.push(d);
+    });
+    if (!dels.length) return;
+    dels.sort(function(a, b){ return b.i - a.i; });
+    dels.forEach(function(d){ delAt(d.arr, d.i); });
+    renderFeats(); renderFaq(); markEditable(true);
+  }
+
+  function barMsg(t, k){
+    var el = edBar && edBar.querySelector('.edmsg');
+    if (!el) return;
+    el.className = 'edmsg' + (k ? ' ' + k : '');
+    el.textContent = t || '';
+  }
+
+  function buildBar(){
+    if (edBar){ edBar.remove(); edBar = null; }
+    var d = I18N[lang].admin;
+    edBar = document.createElement('div');
+    edBar.className = 'edbar';
+    edBar.innerHTML =
+      ['tr','ru','uz'].map(function(l){
+        return '<button type="button" data-l="' + l + '"' + (l === lang ? ' class="on"' : '') + '>' + l.toUpperCase() + '</button>';
+      }).join('') +
+      '<button type="button" id="edAll"' + (autoTr ? ' class="on"' : '') + '>' + esc(d.autoBtn) + '</button>' +
+      '<span class="edsep"></span>' +
+      '<button type="button" id="edNums">' + esc(d.numsBtn) + '</button>' +
+      '<button type="button" id="edList">' + esc(d.listBtn) + '</button>' +
+      '<span class="edsep"></span>' +
+      '<button type="button" class="pri" id="edSave">' + esc(d.save) + '</button>' +
+      '<button type="button" id="edPub">' + esc((cloudUrl() || CAN_PUB()) ? d.publish : d.download) + '</button>' +
+      '<button type="button" id="edExit">' + esc(d.exit) + '</button>' +
+      '<span class="edmsg">' + esc(d.tip) + '</span>';
+    document.body.appendChild(edBar);
+
+    edBar.querySelectorAll('[data-l]').forEach(function(b){
+      b.addEventListener('click', function(){
+        commitAll();
+        if (edPop){ edPop.remove(); edPop = null; }
+        apply(b.dataset.l);
+        buildBar();
+      });
+    });
+    $('edAll').addEventListener('click', function(){
+      commitAll();
+      autoTr = !autoTr;
+      this.classList.toggle('on', autoTr);
+      barMsg(autoTr ? I18N[lang].admin.autoOn : I18N[lang].admin.autoOff, autoTr ? 'ok' : '');
+    });
+    $('edNums').addEventListener('click', toggleNums);
+    $('edList').addEventListener('click', function(){ commitAll(); openAdmin(true); });
+    $('edSave').addEventListener('click', function(){ saveLocal(); });
+    $('edPub').addEventListener('click', doPublish);
+    $('edExit').addEventListener('click', exitEdit);
+  }
+
+  function toggleNums(){
+    if (edPop){ edPop.remove(); edPop = null; return; }
+    var d = I18N[lang].admin;
+    var fields = [
+      ['contact.phone', d.fPhone], ['contact.telegram', 'Telegram'], ['contact.whatsapp', 'WhatsApp'],
+      ['numbers.bottlePrice', d.fBottle], ['numbers.filterYear', d.fFilter],
+      ['numbers.tdsBefore', 'TDS · ' + d.fBefore], ['numbers.tdsAfter', 'TDS · ' + d.fAfter]
+    ];
+    edPop = document.createElement('div');
+    edPop.className = 'edpop';
+    edPop.innerHTML = '<h4>' + esc(d.numsBtn) + '</h4>' + fields.map(function(f){
+      return '<div class="afield"><label><b>' + esc(f[1]) + '</b><span class="path">' + f[0] + '</span></label>' +
+             '<input type="text" data-np="' + f[0] + '" value="' + attr(getPath(SITE, f[0])) + '"></div>';
+    }).join('');
+    document.body.appendChild(edPop);
+    edPop.addEventListener('input', function(e){
+      var el = e.target;
+      if (!el.dataset || !el.dataset.np) return;
+      var p = el.dataset.np, cur = getPath(SITE, p);
+      if (typeof cur === 'number'){
+        var n = parseFloat(String(el.value).replace(',', '.'));
+        setPath(SITE, p, isNaN(n) ? 0 : n);
+      } else setPath(SITE, p, el.value);
+      apply(lang);
+    });
+  }
+
+  function enterEdit(){
+    if (editing) return;
+    editing = true;
+    apply(lang);
+    buildBar();
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function exitEdit(){
+    commitAll();
+    saveLocal();
+    editing = false;
+    if (edPop){ edPop.remove(); edPop = null; }
+    if (edBar){ edBar.remove(); edBar = null; }
+    markEditable(false);
+    apply(lang);
+  }
+
+  document.addEventListener('focusout', function(e){
+    if (!editing) return;
+    var el = e.target;
+    if (el && el.getAttribute && el.getAttribute('contenteditable') === 'true') commitEl(el);
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (!editing || e.key !== 'Enter' || e.shiftKey) return;
+    var el = e.target;
+    if (el && el.getAttribute && el.getAttribute('contenteditable') === 'true'){
+      e.preventDefault(); el.blur();
+    }
+  });
+
+  document.addEventListener('click', function(e){
+    if (!editing || !e.target.closest) return;
+    var a = e.target.closest('a[href]');
+    if (a && a.getAttribute('href') !== '#' && !a.closest('.edbar')) e.preventDefault();
+    if (e.target.closest('summary')) e.preventDefault();
+  }, true);
+
+  document.addEventListener('click', function(e){
+    var add = e.target.closest ? e.target.closest('.edadd') : null;
+    if (!add) return;
+    var p = add.getAttribute('data-add'), arr = getPath(SITE, p);
+    if (!Array.isArray(arr)) return;
+    if (/faq\.items$/.test(p)){ addTo(p, {q:'…', a:'…'}); renderFaq(); }
+    else { addTo(p, '…'); renderFeats(); }
+    markEditable(true);
+  });
+
+  $('adminOpen').addEventListener('click', function(){ openAdmin(false); });
+})();
+</script>

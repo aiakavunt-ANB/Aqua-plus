@@ -1,0 +1,31 @@
+# Aqua Plus
+
+Istanbulda tezgâh ostiga o‘rnatiladigan suv filtri (teskari osmos) uchun landing sahifa.
+
+Sahifa uch tilda ishlaydi — **turk**, **rus**, **o‘zbek** — va ochilganda qurilma tiliga qarab o‘zi tanlanadi.
+
+## Fayllar
+
+| Fayl / papka | Nima |
+|---|---|
+| `aqua-plus.html` | Manba fayl — butun sayt bitta faylda |
+| `img/` | Rasmlar: hero banner, mahsulot suratlari, o‘rnatish fotolari |
+| `aqua-plus-sayt/` | Internetga tashlashga tayyor papka (`index.html`, `img/`, `og.jpg`, `favicon.svg`) |
+
+Saytni yangilash uchun `aqua-plus-sayt` papkasini hostingga (Netlify) tashlash kifoya.
+
+## Imkoniyatlari
+
+- Uch til, qurilma tiliga qarab avtomatik tanlanadi
+- Telegram va WhatsApp tugmalari — xabar oldindan to‘ldirilgan holda ochiladi
+- Yillik xarajatni hisoblab ko‘rsatadigan kalkulyator
+- Ikki narx paketi, har birida mahsulot surati
+- Boshqaruv paneli: matn, narx va rasmlarni to‘g‘ridan-to‘g‘ri sahifada tahrirlash
+- Bir tilda yozilgani qolgan ikkitasiga avtomatik tarjima qilinadi
+- O‘zgarishlar bulut bazada saqlanadi — hamma darhol yangi holatini ko‘radi
+
+## Texnologiya
+
+Ramka ishlatilmagan: sof HTML, CSS va JavaScript. Yig‘ish (build) talab qilinmaydi.
+
+Ma'lumotlar bazasi: Firebase Realtime Database.

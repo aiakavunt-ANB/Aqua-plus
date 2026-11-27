@@ -1,0 +1,100 @@
+﻿AQUA PLUS — LANDING SAHIFA
+==========================
+
+Shu papkadagi hamma narsani birga hostingga yuklaysiz.
+Fayllarni ajratmang — hammasi bir joyda turishi kerak.
+
+
+FAYLLAR
+-------
+index.html    saytning o'zi (barcha matn, dizayn va kod shu faylda)
+img/          mahsulot rasmi
+og.jpg        havola yuborilganda ko'rinadigan rasm (WhatsApp, Telegram)
+favicon.svg   brauzer yorlig'idagi kichik belgi
+robots.txt    qidiruv tizimlari uchun ruxsat fayli
+
+
+QANDAY JOYLASH — eng oson yo'l (bepul, 2 daqiqa)
+------------------------------------------------
+1. Brauzerda oching:  https://app.netlify.com/drop
+2. "aqua-plus-sayt" papkasini sichqoncha bilan sudrab oynaga tashlang
+3. 30 soniyada havola beradi, masalan:  aqua-plus-1234.netlify.app
+4. Havolani mijozlarga yuboring
+
+Ro'yxatdan o'tish shart emas. Keyinchalik o'z domeningizni ulasa bo'ladi.
+
+
+BOSHQA HOSTINGGA (cPanel, FTP)
+------------------------------
+Shu papka ichidagi hamma narsani public_html papkasiga yuklang.
+index.html fayl nomi aynan shunday qolishi kerak.
+
+
+MATN VA NARXLARNI O'ZGARTIRISH
+------------------------------
+Saytning eng pastida "Boshqaruv" havolasi bor.
+Uni bosing, kirish kodi:  198244
+
+Shundan keyin istalgan yozuvni bosib o'zgartirasiz, "Saqlash" ni bosasiz.
+
+PASTDAGI PANEL TUGMALARI:
+  TR RU UZ        qaysi tilni ko'rayotganingiz
+  Hamma til       YOQILGAN bo'lsa, o'zgarish uchala tilga birdan yoziladi.
+                  Narx, telefon, raqamlar uchun shu kerak.
+                  Faqat bitta tilning matnini o'zgartirmoqchi bo'lsangiz,
+                  bu tugmani bosib o'chiring.
+  Raqamlar        telefon, Telegram, WhatsApp, damacana narxi, TDS
+  Barcha maydonlar   sahifada ko'rinmaydigan matnlar
+  Saqlash         o'zgarishni qo'llash
+  Chiqish         tahrirlash rejimidan chiqish
+
+MUHIM: o'zgarishlar faqat SIZNING brauzeringizda saqlanadi.
+Mijozlar eski matnni ko'radi. Haqiqiy saytga chiqarish uchun:
+
+  1. "Barcha maydonlar" -> "JSON nusxalash" tugmasini bosing
+  2. Nusxalangan matnni menga yuboring — faylga yozib beraman
+  3. Yangi index.html ni hostingga qayta yuklaysiz
+
+
+HOZIRGI MA'LUMOTLAR
+-------------------
+  Telegram          @NBM82           (ulangan, ishlaydi)
+  WhatsApp          380634280441     (ulangan, ishlaydi)
+  Standart paket    6.500 TL
+  Premium paket     8.000 TL
+  O'rnatish vaqti   20-30 daqiqa
+
+Quyidagilar hali NAMUNAVIY — almashtirish kerak:
+  Telefon           +90 5XX XXX XX XX
+  Damacana narxi    120 TL
+  Yillik kartrij    1200 TL
+  TDS               350 -> 18 ppm
+  Xizmat hududi     Butun Istanbul
+  Ish vaqti         Dushanba-Yakshanba, 09:00-20:00
+
+Bularni "Boshqaruv" panelidagi "Raqamlar" tugmasidan o'zgartirasiz.
+
+
+WHATSAPP HAQIDA MUHIM ESLATMA
+-----------------------------
+WhatsApp havolasi Telegram kabi @nom bilan ishlamaydi.
+Unga TELEFON RAQAMI kerak, xalqaro formatda, faqat raqamlar:
+
+  To'g'ri:    905321234567      (90 = Turkiya, keyin raqam)
+  Noto'g'ri:  @198244  /  +90 532 123 45 67  /  0532 123 45 67
+
+Raqamingizni "Raqamlar" panelidagi WhatsApp maydoniga shu ko'rinishda
+yozing — tugma ishlay boshlaydi.
+
+
+ESLATMALAR
+----------
+1. 198244 kodi fayl ichida turadi — texnik bilimi bor odam uni topa oladi.
+   Lekin u faqat o'z brauzeridagi nusxani o'zgartira oladi, sizning
+   saytingizga ta'sir qila olmaydi.
+
+2. Havola yuborilganda og.jpg rasmi ko'rinmasa — domeningizni ayting,
+   to'liq manzilni yozib qo'yaman.
+
+3. Sayt uchta tilda: turkcha, ruscha, o'zbekcha. Yuqori o'ng burchakdagi
+   TR / RU / UZ tugmalaridan almashadi.
