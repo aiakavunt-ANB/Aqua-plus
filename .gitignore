@@ -1,2 +1,5 @@
 # arxiv fayllar
 *.zip
+
+# Netlify uchun yig'ilgan nusxa (ildizdagi fayllar bilan bir xil)
+aqua-plus-sayt/

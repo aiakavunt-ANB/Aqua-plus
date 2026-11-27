@@ -6,13 +6,22 @@ Sahifa uch tilda ishlaydi — **turk**, **rus**, **o‘zbek** — va ochilganda 
 
 ## Fayllar
 
-| Fayl / papka | Nima |
+| Fayl | Nima |
 |---|---|
-| `aqua-plus.html` | Manba fayl — butun sayt bitta faylda |
+| `index.html` | Saytning o‘zi — butun sahifa bitta faylda |
 | `img/` | Rasmlar: hero banner, mahsulot suratlari, o‘rnatish fotolari |
-| `aqua-plus-sayt/` | Internetga tashlashga tayyor papka (`index.html`, `img/`, `og.jpg`, `favicon.svg`) |
+| `og.jpg` | Havola ulashilganda ko‘rinadigan rasm |
+| `favicon.svg` | Brauzer yorlig‘i belgisi |
+| `robots.txt` | Qidiruv tizimlari uchun |
+| `aqua-plus.html` | Manba fayl (sarlavhasiz, tahrirlash uchun) |
 
-Saytni yangilash uchun `aqua-plus-sayt` papkasini hostingga (Netlify) tashlash kifoya.
+## Joylashtirish
+
+Repo ildizining o‘zi tayyor sayt. Vercel yoki Netlify uchun qo‘shimcha sozlash kerak emas:
+
+- **Root Directory:** `./`
+- **Build Command:** yo‘q
+- **Framework Preset:** Other
 
 ## Imkoniyatlari
 
